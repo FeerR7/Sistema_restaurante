@@ -1,0 +1,352 @@
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #4b0f1a; /* vino elegante */
+  color: #fff;
+}
+
+/* NAV */
+.navbar {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: center; /* centrado */
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+}
+
+.navbar li {
+  margin: 0 10px;
+}
+
+/* BOTONES NAV */
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 16px; /* más pequeños */
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 25px;
+  background: transparent;
+  font-size: 14px; /* más fino */
+  transition: all 0.3s ease;
+}
+
+/* ANIMACION ELEGANTE */
+.navbar a:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1555992336-03a23c6d9b5c') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 600px;
+  margin-left: 80px;
+}
+
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 50px;
+}
+
+.hero span {
+  color: #d4af37; /* dorado elegante */
+}
+
+.michelin {
+  color: #d4af37;
+  margin: 10px 0;
+}
+
+/* BOTONES */
+.btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 25px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 15px; /* espacio uniforme */
+}
+
+/* ANIMACION BOTONES */
+.btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: scale(1.05);
+}
+
+
+/* HISTORIA estilo HERO */
+.historia {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.85) contrast(1.1); /* 👈 más visible */
+}
+
+/* reutiliza .overlay que ya tienes */
+
+.historia-content {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  transform: translateY(-60px); /* 👈 sube el contenido */
+}
+/* TITULO */
+.historia h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #f5e6c8; /* dorado suave */
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* PÁRRAFO */
+.historia p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.9); /* blanco suave */
+  text-shadow: 0px 2px 8px rgba(0,0,0,0.7); /* mejora legibilidad */
+}
+
+/* RESPONSIVE */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+}
+
+/* LOGO IMAGEN */
+.logo-img {
+  position: absolute;
+  left: 40px;
+  height: 110px;
+}
+
+/* ANIMACION SCROLL */
+.animado {
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 0.8s ease;
+}
+
+.mostrar {
+  transform: translateY(0);
+}
+
+.menu {
+  min-height: 100vh;
+  padding: 100px 60px;
+  text-align: center;
+  overflow: visible;
+  background: linear-gradient(180deg, #4b0f1a 0%, #2a080f 100%);
+}
+
+/* TÍTULO DE CATEGORÍA */
+.menu-categoria-titulo {
+  margin: 60px 0 24px;
+  text-align: center;
+}
+
+.menu-categoria-titulo h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: #d4af37;
+  letter-spacing: 3px;
+  margin: 0 0 6px;
+}
+
+.menu-subtitulo {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* SEPARADOR DORADO BAJO EL TÍTULO */
+.menu-categoria-titulo::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: #d4af37;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+/* GRID */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto 20px auto;
+}
+
+/* CARD */
+.menu-item {
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  text-align: left;
+}
+
+.menu-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  border-color: rgba(212,175,55,0.45);
+}
+
+/* TÍTULO ARRIBA */
+.menu-item-titulo {
+  padding: 18px 20px 14px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: #f5e6c8;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* IMAGEN */
+.menu-item-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.88);
+  transition: filter 0.3s ease;
+}
+
+.menu-item:hover .menu-item-img {
+  filter: brightness(1);
+}
+
+/* DESCRIPCIÓN */
+.menu-item-desc {
+  padding: 14px 20px 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* PRECIO BADGE */
+.menu-item-precio {
+  margin: 0 20px 18px;
+  display: inline-block;
+  padding: 7px 18px;
+  background: rgba(212,175,55,0.12);
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #d4af37;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+
+section {
+  transition: all 0.6s ease-in-out;
+}
+
+@media(max-width:900px){
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .menu {
+    padding: 80px 24px;
+  }
+}
+
+@media(max-width:768px){
+  .navbar ul {
+    display: none;
+    flex-direction: column;
+    background: #000;
+    position: absolute;
+    top: 70px;
+    right: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero-content {
+    margin: 20px;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-categoria-titulo h2 {
+    font-size: 28px;
+  }
+}
+
+
+

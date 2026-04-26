@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Administrador – Brasa Imperial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --vino: #4b0f1a;
+  --vino-dark: #310a11;
+  --gold: #d4af37;
+  --gold-light: #f5e6c8;
+  --white: #ffffff;
+  --glass: rgba(255,255,255,0.07);
+  --glass-border: rgba(255,255,255,0.15);
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--vino-dark);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.admin-header {
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+}
+
+.admin-header .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 30px;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.06);
+  transition: all 0.3s;
+}
+
+.admin-header .back-btn:hover {
+  background: rgba(212,175,55,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── TABS NAVEGACIÓN ── */
+.tabs-nav {
+  display: flex;
+  gap: 0;
+  padding: 32px 40px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.tab-btn {
+  padding: 14px 32px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,0.45);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.tab-btn:hover:not(.active) {
+  color: rgba(255,255,255,0.75);
+}
+
+/* ── CONTENIDO TABS ── */
+.tab-content { display: none; padding: 40px; }
+.tab-content.active { display: block; }
+
+/* ── TARJETA PANEL ── */
+.panel-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.panel-card-header {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-card-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.panel-card-body { padding: 28px; }
+
+/* ── TABLA RESERVACIONES ── */
+.tabla-reservas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabla-reservas th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.tabla-reservas td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  vertical-align: middle;
+}
+
+.tabla-reservas tr:last-child td { border-bottom: none; }
+
+.tabla-reservas tr:hover td {
+  background: rgba(255,255,255,0.03);
+}
+
+/* BADGES DE ESTADO */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.badge-pendiente  { background: rgba(234,179,8,0.15);  color: #eab308; border: 1px solid rgba(234,179,8,0.3); }
+.badge-confirmada { background: rgba(34,197,94,0.15);  color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+.badge-rechazada  { background: rgba(239,68,68,0.15);  color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+
+/* ACCIONES */
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn-accion {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+}
+
+.btn-confirmar-res { background: rgba(34,197,94,0.1);  color: #22c55e; border-color: rgba(34,197,94,0.35); }
+.btn-rechazar-res  { background: rgba(239,68,68,0.1);  color: #ef4444; border-color: rgba(239,68,68,0.35); }
+.btn-editar-res    { background: rgba(212,175,55,0.1); color: var(--gold); border-color: rgba(212,175,55,0.35); }
+.btn-eliminar-res  { background: rgba(239,68,68,0.08); color: #f87171; border-color: rgba(239,68,68,0.25); }
+
+.btn-accion:hover { opacity: 0.8; transform: translateY(-1px); }
+
+/* ── MODAL EDICIÓN ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.visible { display: flex; }
+
+.modal-box {
+  background: #1e0a10;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 36px;
+  width: 480px;
+  max-width: 95vw;
+}
+
+.modal-box h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.modal-campo { margin-bottom: 18px; }
+
+.modal-campo label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 6px;
+}
+
+.modal-campo input, .modal-campo select {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-size: 14px;
+  font-family: 'Montserrat', sans-serif;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.modal-campo input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.modal-campo input:focus, .modal-campo select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.modal-campo select option { background: var(--vino-dark); }
+
+.modal-select-wrapper {
+  position: relative;
+}
+
+.modal-select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+  font-size: 15px;
+}
+
+.modal-btns { display: flex; gap: 12px; margin-top: 28px; }
+
+.btn-modal-ok {
+  flex: 1;
+  padding: 12px;
+  background: var(--gold);
+  color: var(--vino-dark);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-modal-ok:hover { background: var(--gold-light); }
+
+.btn-modal-cancel {
+  flex: 1;
+  padding: 12px;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-modal-cancel:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+
+/* ── MENÚ ADMIN ── */
+.menu-categoria { margin-bottom: 36px; }
+
+.menu-categoria h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.menu-lista { list-style: none; }
+
+.menu-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+}
+
+.menu-lista li:last-child { border-bottom: none; }
+
+.menu-lista .item-nombre { color: var(--white); }
+.menu-lista .item-precio { color: var(--gold); font-weight: 600; }
+
+.btn-eliminar-item {
+  background: rgba(239,68,68,0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-eliminar-item:hover { background: rgba(239,68,68,0.2); }
+
+.form-agregar {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.form-agregar input {
+  flex: 1;
+  min-width: 140px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--white);
+  font-size: 14px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.form-agregar input:focus { outline: none; border-color: var(--gold); }
+
+.btn-agregar {
+  padding: 10px 22px;
+  background: var(--gold);
+  color: var(--vino-dark);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.btn-agregar:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── MESAS ── */
+.mesas-controles {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.leyenda {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+
+.leyenda-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.dot-libre    { background: rgba(34,197,94,0.6);  border: 1px solid #22c55e; }
+.dot-ocupada  { background: rgba(239,68,68,0.6);  border: 1px solid #ef4444; }
+.dot-reservada{ background: rgba(234,179,8,0.6);  border: 1px solid #eab308; }
+
+.mesas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 16px;
+}
+
+.mesa-card {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 2px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.mesa-card:hover { transform: scale(1.05); }
+
+.mesa-card.libre {
+  background: rgba(34,197,94,0.1);
+  border-color: rgba(34,197,94,0.45);
+  color: #22c55e;
+}
+
+.mesa-card.ocupada {
+  background: rgba(239,68,68,0.1);
+  border-color: rgba(239,68,68,0.45);
+  color: #ef4444;
+}
+
+.mesa-card.reservada {
+  background: rgba(234,179,8,0.1);
+  border-color: rgba(234,179,8,0.45);
+  color: #eab308;
+}
+
+.mesa-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mesa-icono { font-size: 20px; }
+
+/* BOTÓN ASIGNAR MESA */
+.btn-asignar-mesa {
+  background: rgba(99,102,241,0.12);
+  color: #a5b4fc;
+  border: 1px solid rgba(99,102,241,0.35);
+}
+.btn-asignar-mesa:hover { background: rgba(99,102,241,0.22); }
+
+/* BADGE MESA */
+.badge-mesa {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(234,179,8,0.12);
+  border: 1px solid rgba(234,179,8,0.35);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #eab308;
+  letter-spacing: 0.5px;
+}
+
+/* MINI GRID DE MESAS EN MODAL */
+.mesas-grid-mini {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.mesa-mini {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 2px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.mesa-mini:hover { transform: scale(1.08); }
+
+.mesa-mini.libre {
+  background: rgba(34,197,94,0.1);
+  border-color: rgba(34,197,94,0.5);
+  color: #22c55e;
+}
+
+.mesa-mini.ocupada {
+  background: rgba(239,68,68,0.08);
+  border-color: rgba(239,68,68,0.2);
+  color: rgba(239,68,68,0.4);
+  cursor: not-allowed;
+}
+
+.mesa-mini.reservada {
+  background: rgba(234,179,8,0.08);
+  border-color: rgba(234,179,8,0.2);
+  color: rgba(234,179,8,0.4);
+  cursor: not-allowed;
+}
+
+.mesa-mini-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: #1a0810;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 22px;
+  color: var(--gold-light);
+  font-size: 14px;
+  z-index: 300;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s;
+  pointer-events: none;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: rgba(255,255,255,0.3);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.empty-state p { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="admin-header">
+  <h1>⚙ Panel de Administrador</h1>
+  <a href="reservaciones.html" class="back-btn">← Volver</a>
+</div>
+
+<!-- TABS NAV -->
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="cambiarTab('reservaciones')">Reservaciones</button>
+  <button class="tab-btn" onclick="cambiarTab('menu')">Menú</button>
+  <button class="tab-btn" onclick="cambiarTab('mesas')">Mesas</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAB 1 — RESERVACIONES
+════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-reservaciones">
+  <div class="panel-card">
+    <div class="panel-card-header">
+      <h2>Gestión de Reservaciones</h2>
+      <span id="contador-res" style="font-size:13px; color:rgba(255,255,255,0.4);"></span>
+    </div>
+    <div class="panel-card-body" style="padding:0;">
+      <table class="tabla-reservas" id="tabla-reservas">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Personas</th>
+            <th>Mesa</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-reservas"></tbody>
+      </table>
+      <div class="empty-state" id="empty-reservas" style="display:none;">
+        <div style="font-size:36px;">📋</div>
+        <p>No hay reservaciones registradas aún.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAB 2 — MENÚ
+════════════════════════════════════════ -->
+<div class="tab-content" id="tab-menu">
+  <div class="panel-card">
+    <div class="panel-card-header">
+      <h2>Gestión del Menú</h2>
+      <span style="font-size:12px; color:rgba(255,255,255,0.35); letter-spacing:1px;">Los cambios se reflejan en brasil.html</span>
+    </div>
+    <div class="panel-card-body">
+
+      <!-- PLATILLOS -->
+      <div class="menu-categoria">
+        <h3>🍽 Platillos</h3>
+        <ul class="menu-lista" id="lista-platillos"></ul>
+        <div class="form-agregar">
+          <input type="text" id="np-nombre" placeholder="Nombre del platillo">
+          <input type="number" id="np-precio" placeholder="Precio $" min="1">
+          <button class="btn-agregar" onclick="agregarItem('platillos')">+ Agregar</button>
+        </div>
+      </div>
+
+      <!-- POSTRES -->
+      <div class="menu-categoria">
+        <h3>🍮 Postres</h3>
+        <ul class="menu-lista" id="lista-postres"></ul>
+        <div class="form-agregar">
+          <input type="text" id="npo-nombre" placeholder="Nombre del postre">
+          <input type="number" id="npo-precio" placeholder="Precio $" min="1">
+          <button class="btn-agregar" onclick="agregarItem('postres')">+ Agregar</button>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div class="menu-categoria">
+        <h3>🍹 Bebidas</h3>
+        <ul class="menu-lista" id="lista-bebidas"></ul>
+        <div class="form-agregar">
+          <input type="text" id="nb-nombre" placeholder="Nombre de la bebida">
+          <input type="number" id="nb-precio" placeholder="Precio $" min="1">
+          <button class="btn-agregar" onclick="agregarItem('bebidas')">+ Agregar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAB 3 — MESAS
+════════════════════════════════════════ -->
+<div class="tab-content" id="tab-mesas">
+  <div class="panel-card">
+    <div class="panel-card-header">
+      <h2>Estado de Mesas</h2>
+      <span style="font-size:12px; color:rgba(255,255,255,0.35);">Haz clic en una mesa para cambiar su estado</span>
+    </div>
+    <div class="panel-card-body">
+
+      <div class="mesas-controles">
+        <div class="leyenda">
+          <div class="leyenda-item"><div class="leyenda-dot dot-libre"></div> Libre</div>
+          <div class="leyenda-item"><div class="leyenda-dot dot-ocupada"></div> Ocupada</div>
+          <div class="leyenda-item"><div class="leyenda-dot dot-reservada"></div> Reservada</div>
+        </div>
+        <span id="resumen-mesas" style="font-size:13px; color:rgba(255,255,255,0.4); margin-left:auto;"></span>
+      </div>
+
+      <div class="mesas-grid" id="mesas-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDICIÓN RESERVACIÓN -->
+<div class="modal-overlay" id="modal-edicion">
+  <div class="modal-box">
+    <h3>Editar Reservación</h3>
+    <input type="hidden" id="edit-id">
+
+    <div class="modal-campo">
+      <label>📅 Fecha</label>
+      <input type="date" id="edit-fecha">
+    </div>
+    <div class="modal-campo">
+      <label>🕐 Hora</label>
+      <div class="modal-select-wrapper">
+        <select id="edit-hora">
+          <option value="">Selecciona una hora</option>
+          <option value="11:00 a.m.">11:00 a.m.</option>
+          <option value="12:00 p.m.">12:00 p.m.</option>
+          <option value="1:00 p.m.">1:00 p.m.</option>
+          <option value="2:00 p.m.">2:00 p.m.</option>
+          <option value="3:00 p.m.">3:00 p.m.</option>
+          <option value="4:00 p.m.">4:00 p.m.</option>
+          <option value="5:00 p.m.">5:00 p.m.</option>
+          <option value="6:00 p.m.">6:00 p.m.</option>
+          <option value="7:00 p.m.">7:00 p.m.</option>
+          <option value="8:00 p.m.">8:00 p.m.</option>
+          <option value="9:00 p.m.">9:00 p.m.</option>
+          <option value="10:00 p.m.">10:00 p.m.</option>
+        </select>
+        <span class="modal-select-arrow">▾</span>
+      </div>
+    </div>
+    <div class="modal-campo">
+      <label>👥 Personas</label>
+      <div class="modal-select-wrapper">
+        <select id="edit-personas">
+          <option value="">Selecciona cantidad</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+          <option value="5">5 personas</option>
+          <option value="6">6 personas</option>
+          <option value="7">7 personas</option>
+          <option value="8">8 personas</option>
+          <option value="9">9 personas</option>
+          <option value="10">10 personas</option>
+          <option value="11">11 personas</option>
+          <option value="12">12 personas</option>
+          <option value="13">13 personas</option>
+          <option value="14">14 personas</option>
+          <option value="15">15 personas</option>
+          <option value="16">16 personas</option>
+          <option value="17">17 personas</option>
+          <option value="18">18 personas</option>
+          <option value="19">19 personas</option>
+          <option value="20">20 personas</option>
+        </select>
+        <span class="modal-select-arrow">▾</span>
+      </div>
+    </div>
+    <div class="modal-campo">
+      <label>Estado</label>
+      <div class="modal-select-wrapper">
+        <select id="edit-estado">
+          <option value="pendiente">Pendiente</option>
+          <option value="confirmada">Confirmada</option>
+          <option value="rechazada">Rechazada</option>
+        </select>
+        <span class="modal-select-arrow">▾</span>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-modal-ok" onclick="guardarEdicion()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASIGNAR MESA -->
+<div class="modal-overlay" id="modal-mesa">
+  <div class="modal-box">
+    <h3>Asignar Mesa</h3>
+    <input type="hidden" id="asignar-res-id">
+    <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:20px; letter-spacing:0.5px;">Selecciona una mesa libre para esta reservación</p>
+    <div class="mesas-grid-mini" id="mesas-grid-mini"></div>
+    <div class="modal-btns" style="margin-top:24px;">
+      <button class="btn-modal-cancel" onclick="cerrarModalMesa()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+// UTILIDADES
+// ════════════════════════════════════════
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function cambiarTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ════════════════════════════════════════
+// RESERVACIONES
+// ════════════════════════════════════════
+function getReservaciones() {
+  return JSON.parse(localStorage.getItem('reservaciones') || '[]');
+}
+
+function setReservaciones(arr) {
+  localStorage.setItem('reservaciones', JSON.stringify(arr));
+}
+
+function renderReservaciones() {
+  const lista = getReservaciones();
+  const tbody = document.getElementById('tbody-reservas');
+  const empty = document.getElementById('empty-reservas');
+  const contador = document.getElementById('contador-res');
+
+  contador.textContent = `${lista.length} reservación${lista.length !== 1 ? 'es' : ''}`;
+
+  if (lista.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    document.querySelector('.tabla-reservas').style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  document.querySelector('.tabla-reservas').style.display = 'table';
+
+  tbody.innerHTML = lista.map((r, i) => `
+    <tr>
+      <td style="color:rgba(255,255,255,0.35); font-size:12px;">#${i + 1}</td>
+      <td>${r.fecha}</td>
+      <td>${r.hora}</td>
+      <td>${r.personas} ${r.personas == 1 ? 'persona' : 'personas'}</td>
+      <td>${r.mesa ? `<span class="badge-mesa">Mesa ${r.mesa}</span>` : '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'}</td>
+      <td><span class="badge badge-${r.estado}">${r.estado}</span></td>
+      <td>
+        <div class="acciones">
+          ${r.estado !== 'confirmada' ? `<button class="btn-accion btn-confirmar-res" onclick="cambiarEstado(${r.id}, 'confirmada')">✓ Confirmar</button>` : ''}
+          ${r.estado !== 'rechazada'  ? `<button class="btn-accion btn-rechazar-res"  onclick="cambiarEstado(${r.id}, 'rechazada')">✕ Rechazar</button>` : ''}
+          <button class="btn-accion btn-editar-res"   onclick="abrirEdicion(${r.id})">✎ Editar</button>
+          <button class="btn-accion btn-asignar-mesa" onclick="abrirModalMesa(${r.id})">🪑 ${r.mesa ? 'Cambiar Mesa' : 'Asignar Mesa'}</button>
+          <button class="btn-accion btn-eliminar-res" onclick="eliminarReserva(${r.id})">🗑 Eliminar</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function cambiarEstado(id, nuevoEstado) {
+  const lista = getReservaciones();
+  const idx = lista.findIndex(r => r.id === id);
+  if (idx === -1) return;
+  lista[idx].estado = nuevoEstado;
+  setReservaciones(lista);
+  renderReservaciones();
+  toast(`Reservación ${nuevoEstado === 'confirmada' ? 'confirmada ✓' : 'rechazada ✕'}`);
+}
+
+function eliminarReserva(id) {
+  if (!confirm('¿Eliminar esta reservación?')) return;
+  let lista = getReservaciones();
+  lista = lista.filter(r => r.id !== id);
+  setReservaciones(lista);
+  renderReservaciones();
+  toast('Reservación eliminada');
+}
+
+function abrirEdicion(id) {
+  const lista = getReservaciones();
+  const r = lista.find(r => r.id === id);
+  if (!r) return;
+  document.getElementById('edit-id').value = r.id;
+
+  // Convertir fecha legible (ej "5 de mayo de 2026") a formato YYYY-MM-DD para el input date
+  const mesesMap = {
+    'enero':'01','febrero':'02','marzo':'03','abril':'04','mayo':'05','junio':'06',
+    'julio':'07','agosto':'08','septiembre':'09','octubre':'10','noviembre':'11','diciembre':'12'
+  };
+  let fechaISO = '';
+  const matchFecha = r.fecha.match(/^(\d+) de (\w+) de (\d{4})$/);
+  if (matchFecha) {
+    const dia  = matchFecha[1].padStart(2, '0');
+    const mes  = mesesMap[matchFecha[2]] || '01';
+    const anio = matchFecha[3];
+    fechaISO = `${anio}-${mes}-${dia}`;
+  }
+  const hoy = new Date().toISOString().split('T')[0];
+  document.getElementById('edit-fecha').min = hoy;
+  document.getElementById('edit-fecha').value = fechaISO;
+
+  // Seleccionar la hora correspondiente en el select
+  const selectHora = document.getElementById('edit-hora');
+  selectHora.value = r.hora;
+  if (!selectHora.value) selectHora.selectedIndex = 0;
+
+  // Seleccionar personas
+  document.getElementById('edit-personas').value = String(r.personas);
+
+  document.getElementById('edit-estado').value = r.estado;
+  document.getElementById('modal-edicion').classList.add('visible');
+}
+
+function cerrarModal() {
+  document.getElementById('modal-edicion').classList.remove('visible');
+}
+
+function guardarEdicion() {
+  const id = Number(document.getElementById('edit-id').value);
+  const lista = getReservaciones();
+  const idx = lista.findIndex(r => r.id === id);
+  if (idx === -1) return;
+
+  // Convertir YYYY-MM-DD a fecha legible
+  const fechaVal = document.getElementById('edit-fecha').value;
+  if (fechaVal) {
+    const [anio, mes, dia] = fechaVal.split('-');
+    const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    lista[idx].fecha = `${parseInt(dia)} de ${meses[parseInt(mes)-1]} de ${anio}`;
+  }
+
+  const horaVal = document.getElementById('edit-hora').value;
+  if (horaVal) lista[idx].hora = horaVal;
+
+  const persVal = document.getElementById('edit-personas').value;
+  if (persVal) lista[idx].personas = persVal;
+
+  lista[idx].estado = document.getElementById('edit-estado').value;
+  setReservaciones(lista);
+  cerrarModal();
+  renderReservaciones();
+  toast('Reservación actualizada ✓');
+}
+
+// Cerrar modal al hacer clic fuera
+document.getElementById('modal-edicion').addEventListener('click', function(e) {
+  if (e.target === this) cerrarModal();
+});
+
+document.getElementById('modal-mesa').addEventListener('click', function(e) {
+  if (e.target === this) cerrarModalMesa();
+});
+
+// ════════════════════════════════════════
+// ASIGNAR MESA
+// ════════════════════════════════════════
+function abrirModalMesa(resId) {
+  document.getElementById('asignar-res-id').value = resId;
+  renderMesasMini();
+  document.getElementById('modal-mesa').classList.add('visible');
+}
+
+function cerrarModalMesa() {
+  document.getElementById('modal-mesa').classList.remove('visible');
+}
+
+function renderMesasMini() {
+  const mesas = getMesas();
+  const grid = document.getElementById('mesas-grid-mini');
+  const resId = Number(document.getElementById('asignar-res-id').value);
+  const lista = getReservaciones();
+  const resActual = lista.find(r => r.id === resId);
+  const mesaActual = resActual ? resActual.mesa : null;
+
+  grid.innerHTML = mesas.map(m => {
+    const esActual = m.num === mesaActual;
+    const esLibre  = m.estado === 'libre' || esActual;
+    const claseExtra = esActual ? 'libre' : m.estado;
+    return `
+      <div class="mesa-mini ${claseExtra}" onclick="${esLibre ? `asignarMesa(${m.num})` : ''}"
+           title="${esLibre ? (esActual ? 'Mesa asignada actualmente' : 'Asignar esta mesa') : 'Mesa no disponible'}">
+        <div class="mesa-mini-num">${m.num}</div>
+        <div style="font-size:9px;">${esActual ? 'actual' : m.estado}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function asignarMesa(numMesa) {
+  const resId = Number(document.getElementById('asignar-res-id').value);
+  const lista = getReservaciones();
+  const idx = lista.findIndex(r => r.id === resId);
+  if (idx === -1) return;
+
+  // Liberar mesa anterior si tenía una
+  const mesaAnterior = lista[idx].mesa;
+  if (mesaAnterior) {
+    const mesas = getMesas();
+    const mAnterior = mesas.find(m => m.num === mesaAnterior);
+    if (mAnterior) { mAnterior.estado = 'libre'; setMesas(mesas); }
+  }
+
+  // Asignar nueva mesa
+  lista[idx].mesa = numMesa;
+  setReservaciones(lista);
+
+  // Marcar la mesa como reservada
+  const mesas = getMesas();
+  const mesa = mesas.find(m => m.num === numMesa);
+  if (mesa) { mesa.estado = 'reservada'; setMesas(mesas); }
+
+  cerrarModalMesa();
+  renderReservaciones();
+  renderMesas();
+  toast(`Mesa ${numMesa} asignada a la reservación ✓`);
+}
+
+// ════════════════════════════════════════
+// MENÚ
+// ════════════════════════════════════════
+const menuDefaults = {
+  platillos: [
+    {nombre:'Feijoada',precio:200},{nombre:'Picanha',precio:350},
+    {nombre:'Moqueca',precio:280},{nombre:'Churrasco',precio:300},
+    {nombre:'Bobó de camarão',precio:320},{nombre:'Pollo tropical',precio:220}
+  ],
+  postres: [
+    {nombre:'Brigadeiro',precio:90},{nombre:'Quindim',precio:100},
+    {nombre:'Mousse maracuyá',precio:120},{nombre:'Pudim',precio:110},
+    {nombre:'Açaí',precio:130},{nombre:'Pastel dulce',precio:95}
+  ],
+  bebidas: [
+    {nombre:'Caipirinha',precio:150},{nombre:'Guaraná',precio:60},
+    {nombre:'Jugo tropical',precio:80},{nombre:'Café brasileño',precio:70},
+    {nombre:'Vino tinto',precio:200},{nombre:'Cerveza artesanal',precio:120}
+  ]
+};
+
+const prefixMap = { platillos:'np', postres:'npo', bebidas:'nb' };
+
+function getMenu(cat) {
+  return JSON.parse(localStorage.getItem('menu_' + cat) || 'null') || menuDefaults[cat];
+}
+
+function setMenu(cat, arr) {
+  localStorage.setItem('menu_' + cat, JSON.stringify(arr));
+}
+
+function renderMenu(cat) {
+  const lista = getMenu(cat);
+  const ul = document.getElementById('lista-' + cat);
+  ul.innerHTML = lista.map((item, i) => `
+    <li>
+      <span class="item-nombre">${item.nombre}</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="item-precio">$${item.precio}</span>
+        <button class="btn-eliminar-item" onclick="eliminarItem('${cat}', ${i})">Eliminar</button>
+      </div>
+    </li>
+  `).join('') || '<li style="color:rgba(255,255,255,0.3);font-size:13px;padding:12px 0;">Sin elementos</li>';
+}
+
+function agregarItem(cat) {
+  const pref = prefixMap[cat];
+  const nombre = document.getElementById(pref + '-nombre').value.trim();
+  const precio = parseInt(document.getElementById(pref + '-precio').value);
+  if (!nombre || !precio || precio < 1) {
+    toast('Completa nombre y precio válidos');
+    return;
+  }
+  const lista = getMenu(cat);
+  lista.push({ nombre, precio });
+  setMenu(cat, lista);
+  renderMenu(cat);
+  document.getElementById(pref + '-nombre').value = '';
+  document.getElementById(pref + '-precio').value = '';
+  toast(`"${nombre}" agregado al menú ✓`);
+}
+
+function eliminarItem(cat, idx) {
+  const lista = getMenu(cat);
+  const nombre = lista[idx].nombre;
+  lista.splice(idx, 1);
+  setMenu(cat, lista);
+  renderMenu(cat);
+  toast(`"${nombre}" eliminado del menú`);
+}
+
+// ════════════════════════════════════════
+// MESAS
+// ════════════════════════════════════════
+const TOTAL_MESAS = 20;
+const estadosCiclo = ['libre', 'ocupada', 'reservada'];
+const iconosMesa = { libre: '🪑', ocupada: '🍽', reservada: '📋' };
+
+function getMesas() {
+  const guardadas = localStorage.getItem('mesas');
+  if (guardadas) return JSON.parse(guardadas);
+  const arr = [];
+  for (let i = 1; i <= TOTAL_MESAS; i++) {
+    arr.push({ num: i, estado: 'libre' });
+  }
+  return arr;
+}
+
+function setMesas(arr) {
+  localStorage.setItem('mesas', JSON.stringify(arr));
+}
+
+function renderMesas() {
+  const mesas = getMesas();
+  const lista = getReservaciones();
+  const grid = document.getElementById('mesas-grid');
+  const libres    = mesas.filter(m => m.estado === 'libre').length;
+  const ocupadas  = mesas.filter(m => m.estado === 'ocupada').length;
+  const reservadas= mesas.filter(m => m.estado === 'reservada').length;
+
+  document.getElementById('resumen-mesas').textContent =
+    `${libres} libres · ${ocupadas} ocupadas · ${reservadas} reservadas`;
+
+  grid.innerHTML = mesas.map(m => {
+    // Buscar si hay una reservación asignada a esta mesa
+    const resAsignada = lista.find(r => r.mesa === m.num);
+    const infoExtra = resAsignada
+      ? `<div style="font-size:9px;text-align:center;line-height:1.3;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${resAsignada.fecha.split(' de ').slice(0,2).join(' de ')}</div>`
+      : '';
+    return `
+      <div class="mesa-card ${m.estado}" onclick="ciclarMesa(${m.num})" title="Clic para cambiar estado${resAsignada ? ' · Reservación: ' + resAsignada.fecha : ''}">
+        <div class="mesa-icono">${iconosMesa[m.estado]}</div>
+        <div class="mesa-num">${m.num}</div>
+        <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;">${m.estado}</div>
+        ${infoExtra}
+      </div>
+    `;
+  }).join('');
+}
+
+function ciclarMesa(num) {
+  const mesas = getMesas();
+  const mesa = mesas.find(m => m.num === num);
+  if (!mesa) return;
+  const idx = estadosCiclo.indexOf(mesa.estado);
+  mesa.estado = estadosCiclo[(idx + 1) % estadosCiclo.length];
+  setMesas(mesas);
+  renderMesas();
+  toast(`Mesa ${num} → ${mesa.estado}`);
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+renderReservaciones();
+renderMenu('platillos');
+renderMenu('postres');
+renderMenu('bebidas');
+renderMesas();
+</script>
+
+</body>
+</html>

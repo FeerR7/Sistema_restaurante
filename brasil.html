@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Brasileiro</title>
+
+<link rel="stylesheet" href="css/diseñoB.css">
+
+<!-- Google Fonts (3 tipografías máximo) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat&family=Roboto&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <img src="items/Gemini_Generated_Image_ygmvf4ygmvf4ygmv__1_-removebg-preview.png" alt="Brasa Imperial" class="logo-img">
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <ul id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#historia">Nuestra Historia</a></li>
+      <li><a href="#menuComida">Menú</a></li>
+      <li><a href="reservaciones.html">Reservar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO / INICIO -->
+<section id="inicio" class="hero animado">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h2>Bienvenidos a <span>Brasa Imperial</span></h2>
+
+    <p class="michelin">Cocina brasileña con 2 estrellas Michelin</p>
+
+    <p>
+      Brasa Imperial ha sido reconocido con dos estrellas por la Guía Michelin
+      gracias a una propuesta que combina técnica, identidad y experiencia al más alto nivel.
+      Su cocina eleva la tradición brasileña mediante el uso preciso del fuego,
+      resaltando cortes como la picanha y preparaciones emblemáticas reinterpretadas
+      con enfoque contemporáneo.
+    </p>
+
+    
+  </div>
+</section>
+
+<!-- HISTORIA -->
+
+<section id="historia" class="historia animado">
+  
+
+  <!-- VIDEO DE FONDO -->
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="items/6577405-hd_1920_1080_25fps.mp4" type="video/mp4">
+  </video>
+
+  <!-- CAPA OSCURA -->
+  <div class="overlay"></div>
+  <div class="historia-content">
+    <h2>Nuestra Historia</h2>
+
+    <p>
+      Brasa Imperial nació con la visión de llevar la tradición del fuego brasileño a un nivel de alta cocina. 
+      Fundado por chefs apasionados por la cultura gastronómica de Brasil, el restaurante comenzó como un proyecto 
+      enfocado en rescatar técnicas auténticas como el rodízio y el asado a la brasa, pero reinterpretándolas 
+      con elegancia y precisión.
+      <br><br>
+      Desde sus inicios, se priorizó el uso de ingredientes de alta calidad y métodos de cocción cuidadosos, 
+      combinando recetas tradicionales con un enfoque contemporáneo. Con el tiempo, Brasa Imperial evolucionó 
+      hasta convertirse en un espacio donde la experiencia va más allá de la comida, integrando servicio, 
+      ambiente y presentación en cada detalle.
+    </p>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menuComida" class="menu animado">
+
+  <!-- ENTRADAS -->
+  <div class="menu-categoria-titulo">
+    <h2>Entradas</h2>
+    <span class="menu-subtitulo">Entradas Refinadas</span>
+  </div>
+  <div class="menu-grid" id="entradas"></div>
+
+  <!-- PLATOS FUERTES -->
+  <div class="menu-categoria-titulo">
+    <h2>Platos Fuertes</h2>
+    <span class="menu-subtitulo">Pratos Principais</span>
+  </div>
+  <div class="menu-grid" id="platillos"></div>
+
+  <!-- POSTRES -->
+  <div class="menu-categoria-titulo">
+    <h2>Postres</h2>
+    <span class="menu-subtitulo">Sobremesas</span>
+  </div>
+  <div class="menu-grid" id="postres"></div>
+
+  <!-- BEBIDAS -->
+  <div class="menu-categoria-titulo">
+    <h2>Bebidas Brasileñas</h2>
+    <span class="menu-subtitulo">Bebidas Brasileiras</span>
+  </div>
+  <div class="menu-grid" id="bebidas"></div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Brasil Gourmet</p>
+</footer>
+
+<script src="js/fun.js"></script>
+<script src="firebase.js"></script>
+</body>
+</html>
