@@ -532,23 +532,30 @@ body {
 .mesa-mini:hover { transform: scale(1.08); }
 
 .mesa-mini.libre {
-  background: rgba(34,197,94,0.1);
-  border-color: rgba(34,197,94,0.5);
+  background: rgba(34,197,94,0.15);
+  border-color: #22c55e;
   color: #22c55e;
 }
 
 .mesa-mini.ocupada {
-  background: rgba(239,68,68,0.08);
-  border-color: rgba(239,68,68,0.2);
-  color: rgba(239,68,68,0.4);
+  background: rgba(239,68,68,0.15);
+  border-color: #ef4444;
+  color: #ef4444;
   cursor: not-allowed;
 }
 
 .mesa-mini.reservada {
-  background: rgba(234,179,8,0.08);
-  border-color: rgba(234,179,8,0.2);
-  color: rgba(234,179,8,0.4);
+  background: rgba(234,179,8,0.15);
+  border-color: #eab308;
+  color: #eab308;
   cursor: not-allowed;
+}
+
+.mesa-mini.actual {
+  background: rgba(59,130,246,0.18);
+  border-color: #3b82f6;
+  color: #3b82f6;
+  cursor: pointer;
 }
 
 .mesa-mini-num {
@@ -588,6 +595,256 @@ body {
 }
 
 .empty-state p { margin-top: 10px; }
+
+/* ════════════════════════════════════════
+   ADMIN MENU CARDS
+════════════════════════════════════════ */
+.admin-menu-seccion { margin-bottom: 52px; }
+
+.admin-menu-cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+}
+
+.admin-menu-cat-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.admin-menu-cat-header span {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+
+.admin-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* CARD BASE */
+.menu-item {
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  text-align: left;
+}
+
+.menu-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  border-color: rgba(212,175,55,0.38);
+}
+
+.menu-item-titulo {
+  padding: 16px 18px 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: #f5e6c8;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.menu-item-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.88);
+  transition: filter 0.3s;
+}
+
+.menu-item:hover .menu-item-img { filter: brightness(1); }
+
+.menu-item-desc {
+  padding: 12px 18px 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.admin-card-footer {
+  padding: 0 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.menu-item-precio {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(212,175,55,0.12);
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.admin-card-btns { display: flex; gap: 6px; }
+
+.btn-card-edit {
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(212,175,55,0.35);
+  background: rgba(212,175,55,0.08);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-card-edit:hover { background: rgba(212,175,55,0.18); transform: translateY(-1px); }
+
+.btn-card-del {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(239,68,68,0.3);
+  background: rgba(239,68,68,0.08);
+  color: #f87171;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-card-del:hover { background: rgba(239,68,68,0.18); transform: translateY(-1px); }
+
+/* MODO EDICIÓN */
+.menu-item.edit-mode { border-color: rgba(212,175,55,0.55); box-shadow: 0 0 0 1px rgba(212,175,55,0.2); }
+
+.card-edit-input {
+  display: block;
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.22);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.card-edit-input:focus { outline: none; border-color: var(--gold); }
+.card-edit-area { resize: vertical; min-height: 68px; }
+
+.btn-card-save {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--gold);
+  color: var(--vino-dark);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-card-save:hover { background: var(--gold-light); }
+
+.btn-card-cancel {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.45);
+  font-size: 12px;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-card-cancel:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+
+/* CARD PLACEHOLDER — nueva entrada */
+.menu-item-add {
+  border: 2px dashed rgba(212,175,55,0.28) !important;
+  background: rgba(212,175,55,0.03) !important;
+  transform: none !important;
+}
+
+.menu-item-add:hover { border-color: rgba(212,175,55,0.5) !important; background: rgba(212,175,55,0.06) !important; }
+
+.add-img-zone {
+  width: 100%;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: rgba(212,175,55,0.3);
+  background: rgba(0,0,0,0.18);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.add-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: rgba(255,255,255,0.85);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  display: block;
+}
+
+.add-input:focus { outline: none; border-color: rgba(212,175,55,0.5); }
+.add-input::placeholder { color: rgba(255,255,255,0.28); }
+
+.add-titulo  { margin: 12px 18px 8px; width: calc(100% - 36px); font-family: 'Playfair Display', serif; font-size: 14px; }
+.add-img-url { margin: 0 18px 8px;    width: calc(100% - 36px); font-size: 11px; }
+.add-desc    { margin: 0 18px 8px;    width: calc(100% - 36px); min-height: 58px; resize: vertical; }
+
+.add-precio-wrap {
+  padding: 0 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.add-precio { flex: 1; margin: 0; width: auto; }
+
+.btn-card-agregar {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--gold);
+  color: var(--vino-dark);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s;
+}
+
+.btn-card-agregar:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+@media(max-width:900px) { .admin-menu-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:600px) { .admin-menu-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -603,6 +860,7 @@ body {
   <button class="tab-btn active" onclick="cambiarTab('reservaciones')">Reservaciones</button>
   <button class="tab-btn" onclick="cambiarTab('menu')">Menú</button>
   <button class="tab-btn" onclick="cambiarTab('mesas')">Mesas</button>
+  <button class="tab-btn" onclick="cambiarTab('ordenes')">Órdenes</button>
 </div>
 
 <!-- ═══════════════════════════════════════
@@ -619,6 +877,8 @@ body {
         <thead>
           <tr>
             <th>#</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
             <th>Fecha</th>
             <th>Hora</th>
             <th>Personas</th>
@@ -648,37 +908,36 @@ body {
     </div>
     <div class="panel-card-body">
 
-      <!-- PLATILLOS -->
-      <div class="menu-categoria">
-        <h3>🍽 Platillos</h3>
-        <ul class="menu-lista" id="lista-platillos"></ul>
-        <div class="form-agregar">
-          <input type="text" id="np-nombre" placeholder="Nombre del platillo">
-          <input type="number" id="np-precio" placeholder="Precio $" min="1">
-          <button class="btn-agregar" onclick="agregarItem('platillos')">+ Agregar</button>
+      <div class="admin-menu-seccion">
+        <div class="admin-menu-cat-header">
+          <h3>🥗 Entradas</h3>
+          <span id="cnt-entradas"></span>
         </div>
+        <div class="admin-menu-grid" id="grid-entradas"></div>
       </div>
 
-      <!-- POSTRES -->
-      <div class="menu-categoria">
-        <h3>🍮 Postres</h3>
-        <ul class="menu-lista" id="lista-postres"></ul>
-        <div class="form-agregar">
-          <input type="text" id="npo-nombre" placeholder="Nombre del postre">
-          <input type="number" id="npo-precio" placeholder="Precio $" min="1">
-          <button class="btn-agregar" onclick="agregarItem('postres')">+ Agregar</button>
+      <div class="admin-menu-seccion">
+        <div class="admin-menu-cat-header">
+          <h3>🍽 Platos Fuertes</h3>
+          <span id="cnt-platillos"></span>
         </div>
+        <div class="admin-menu-grid" id="grid-platillos"></div>
       </div>
 
-      <!-- BEBIDAS -->
-      <div class="menu-categoria">
-        <h3>🍹 Bebidas</h3>
-        <ul class="menu-lista" id="lista-bebidas"></ul>
-        <div class="form-agregar">
-          <input type="text" id="nb-nombre" placeholder="Nombre de la bebida">
-          <input type="number" id="nb-precio" placeholder="Precio $" min="1">
-          <button class="btn-agregar" onclick="agregarItem('bebidas')">+ Agregar</button>
+      <div class="admin-menu-seccion">
+        <div class="admin-menu-cat-header">
+          <h3>🍮 Postres</h3>
+          <span id="cnt-postres"></span>
         </div>
+        <div class="admin-menu-grid" id="grid-postres"></div>
+      </div>
+
+      <div class="admin-menu-seccion">
+        <div class="admin-menu-cat-header">
+          <h3>🍹 Bebidas</h3>
+          <span id="cnt-bebidas"></span>
+        </div>
+        <div class="admin-menu-grid" id="grid-bebidas"></div>
       </div>
 
     </div>
@@ -706,6 +965,66 @@ body {
       </div>
 
       <div class="mesas-grid" id="mesas-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAB 4 — ÓRDENES POR CLIENTE
+════════════════════════════════════════ -->
+<div class="tab-content" id="tab-ordenes">
+  <div class="panel-card">
+    <div class="panel-card-header">
+      <h2>Órdenes por Cliente</h2>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <button id="btn-enviar-correo" onclick="enviarCorreo()"
+          style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;
+                 background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.4);
+                 border-radius:20px;color:var(--gold-light);font-family:'Montserrat',sans-serif;
+                 font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+                 cursor:pointer;transition:all 0.3s;">
+          ✉ Enviar por Correo
+        </button>
+        <span id="contador-ordenes" style="font-size:13px; color:rgba(255,255,255,0.4);"></span>
+      </div>
+    </div>
+    <div style="padding:20px 28px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;">
+        <label style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);">
+          Filtrar por cliente:
+        </label>
+        <div style="position:relative;">
+          <select id="filtro-cliente" onchange="renderOrdenes()"
+            style="background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.25);
+                   border-radius:10px;padding:9px 36px 9px 14px;color:#fff;
+                   font-size:13px;font-family:'Montserrat',sans-serif;
+                   appearance:none;-webkit-appearance:none;cursor:pointer;min-width:220px;">
+            <option value="">— Todos los clientes —</option>
+          </select>
+          <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gold);pointer-events:none;font-size:13px;">▾</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel-card-body" style="padding:0;">
+      <table class="tabla-reservas" id="tabla-ordenes">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Teléfono</th>
+            <th>Fecha Orden</th>
+            <th>Reservación</th>
+            <th>Platillo</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-ordenes"></tbody>
+      </table>
+      <div class="empty-state" id="empty-ordenes" style="display:none;">
+        <div style="font-size:36px;">🍽</div>
+        <p>No hay órdenes registradas aún.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -854,6 +1173,8 @@ function renderReservaciones() {
   tbody.innerHTML = lista.map((r, i) => `
     <tr>
       <td style="color:rgba(255,255,255,0.35); font-size:12px;">#${i + 1}</td>
+      <td>${r.nombre || r.usuario || '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'}</td>
+      <td>${r.telefono || '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'}</td>
       <td>${r.fecha}</td>
       <td>${r.hora}</td>
       <td>${r.personas} ${r.personas == 1 ? 'persona' : 'personas'}</td>
@@ -990,7 +1311,7 @@ function renderMesasMini() {
   grid.innerHTML = mesas.map(m => {
     const esActual = m.num === mesaActual;
     const esLibre  = m.estado === 'libre' || esActual;
-    const claseExtra = esActual ? 'libre' : m.estado;
+    const claseExtra = esActual ? 'actual' : m.estado;
     return `
       <div class="mesa-mini ${claseExtra}" onclick="${esLibre ? `asignarMesa(${m.num})` : ''}"
            title="${esLibre ? (esActual ? 'Mesa asignada actualmente' : 'Asignar esta mesa') : 'Mesa no disponible'}">
@@ -1031,27 +1352,38 @@ function asignarMesa(numMesa) {
 }
 
 // ════════════════════════════════════════
-// MENÚ
+// MENÚ (CARDS)
 // ════════════════════════════════════════
+const FB = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80';
+
 const menuDefaults = {
+  entradas: [
+    {nombre:'Salada Tropical con Manga',  precio:285, desc:'Mezcla fresca de hojas verdes, mango dulce y aderezo cítrico.',         img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'},
+    {nombre:'Carpaccio de Carne',          precio:320, desc:'Láminas finas de res con aceite de oliva, limón y queso.',             img:'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=600&q=80'},
+    {nombre:'Camarão na Moranga',          precio:380, desc:'Cremoso guiso de camarones servido dentro de una calabaza.',           img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=600&q=80'}
+  ],
   platillos: [
-    {nombre:'Feijoada',precio:200},{nombre:'Picanha',precio:350},
-    {nombre:'Moqueca',precio:280},{nombre:'Churrasco',precio:300},
-    {nombre:'Bobó de camarão',precio:320},{nombre:'Pollo tropical',precio:220}
+    {nombre:'Filé Mignon ao Molho Madeira',precio:520, desc:'Filete con salsa madera, corte suave acompañado de salsa intensa.',    img:'https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80'},
+    {nombre:'Peixe Grelhado',              precio:460, desc:'Pescado a la parrilla, filete fresco con toque de limón y hierbas.',   img:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80'},
+    {nombre:'Picanha com Alho',            precio:495, desc:'Picaña con ajo, versión clásica con sabor intenso y jugoso.',          img:'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?w=600&q=80'}
   ],
   postres: [
-    {nombre:'Brigadeiro',precio:90},{nombre:'Quindim',precio:100},
-    {nombre:'Mousse maracuyá',precio:120},{nombre:'Pudim',precio:110},
-    {nombre:'Açaí',precio:130},{nombre:'Pastel dulce',precio:95}
+    {nombre:'Romeu e Julieta',             precio:260, desc:'Queso con ate de guayaba, combinación dulce-salada tradicional.',      img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80'},
+    {nombre:'Mousse de Maracujá',          precio:275, desc:'Postre ligero, fresco y ligeramente ácido.',                          img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80'},
+    {nombre:'Doce de Leite Cremoso',       precio:290, desc:'Dulce de leche cremoso, suave y tradicional.',                        img:'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80'},
+    {nombre:'Sorvete de Coco',             precio:260, desc:'Helado de coco, refrescante y tropical.',                             img:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80'},
+    {nombre:'Bolo de Coco Molhado',        precio:300, desc:'Pastel de coco húmedo, bizcocho suave bañado en leche de coco.',      img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80'},
+    {nombre:'Manjar Branco com Calda de Ameixa',precio:310,desc:'Flan blanco con salsa de ciruela, cremoso y elegante.',           img:'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80'}
   ],
   bebidas: [
-    {nombre:'Caipirinha',precio:150},{nombre:'Guaraná',precio:60},
-    {nombre:'Jugo tropical',precio:80},{nombre:'Café brasileño',precio:70},
-    {nombre:'Vino tinto',precio:200},{nombre:'Cerveza artesanal',precio:120}
+    {nombre:'Chá Gelado de Limão',         precio:255, desc:'Té frío de limón, refrescante y ligero.',                             img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80'},
+    {nombre:'Suco de Goiaba',              precio:265, desc:'Jugo de guayaba, dulce y natural.',                                   img:'https://images.unsplash.com/photo-1622597467836-f3e4c55e9e1c?w=600&q=80'},
+    {nombre:'Caipirinha de Morango',       precio:340, desc:'Caipirinha de fresa, variante frutal de la clásica.',                 img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+    {nombre:'Cerveja Brasileira',          precio:280, desc:'Cerveza brasileña, ideal para carnes.',                               img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&q=80'},
+    {nombre:'Batida de Maracujá',          precio:330, desc:'Cóctel de maracuyá, cremoso y tropical.',                             img:'https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=600&q=80'},
+    {nombre:'Suco de Abacaxi com Hortelã', precio:270, desc:'Jugo de piña con menta, refrescante con toque herbal.',              img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=600&q=80'}
   ]
 };
-
-const prefixMap = { platillos:'np', postres:'npo', bebidas:'nb' };
 
 function getMenu(cat) {
   return JSON.parse(localStorage.getItem('menu_' + cat) || 'null') || menuDefaults[cat];
@@ -1063,42 +1395,99 @@ function setMenu(cat, arr) {
 
 function renderMenu(cat) {
   const lista = getMenu(cat);
-  const ul = document.getElementById('lista-' + cat);
-  ul.innerHTML = lista.map((item, i) => `
-    <li>
-      <span class="item-nombre">${item.nombre}</span>
-      <div style="display:flex;align-items:center;gap:16px;">
-        <span class="item-precio">$${item.precio}</span>
-        <button class="btn-eliminar-item" onclick="eliminarItem('${cat}', ${i})">Eliminar</button>
+  const grid  = document.getElementById('grid-' + cat);
+  const cnt   = document.getElementById('cnt-' + cat);
+  if (cnt) cnt.textContent = `${lista.length} elemento${lista.length !== 1 ? 's' : ''}`;
+
+  const cards = lista.map((item, i) => `
+    <div class="menu-item" id="mcard-${cat}-${i}">
+      <div class="menu-item-titulo">${item.nombre}</div>
+      <img class="menu-item-img"
+           src="${item.img || FB}" alt="${item.nombre}"
+           onerror="this.src='${FB}'">
+      <div class="menu-item-desc">${item.desc || ''}</div>
+      <div class="admin-card-footer">
+        <div class="menu-item-precio">$${item.precio}</div>
+        <div class="admin-card-btns">
+          <button class="btn-card-edit" onclick="editarCard('${cat}',${i})">✎ Editar</button>
+          <button class="btn-card-del"  onclick="eliminarCard('${cat}',${i})">🗑</button>
+        </div>
       </div>
-    </li>
-  `).join('') || '<li style="color:rgba(255,255,255,0.3);font-size:13px;padding:12px 0;">Sin elementos</li>';
+    </div>
+  `).join('');
+
+  const placeholder = `
+    <div class="menu-item menu-item-add">
+      <div class="add-img-zone">📷</div>
+      <input  class="add-input add-titulo"  id="add-${cat}-nombre"  placeholder="Nombre del platillo…">
+      <input  class="add-input add-img-url" id="add-${cat}-img"     placeholder="URL de imagen…">
+      <textarea class="add-input add-desc"  id="add-${cat}-desc"    placeholder="Descripción…"></textarea>
+      <div class="add-precio-wrap">
+        <input class="add-input add-precio" id="add-${cat}-precio" type="number" placeholder="Precio $" min="1">
+        <button class="btn-card-agregar" onclick="agregarCard('${cat}')">+ Agregar</button>
+      </div>
+    </div>
+  `;
+
+  grid.innerHTML = cards + placeholder;
 }
 
-function agregarItem(cat) {
-  const pref = prefixMap[cat];
-  const nombre = document.getElementById(pref + '-nombre').value.trim();
-  const precio = parseInt(document.getElementById(pref + '-precio').value);
-  if (!nombre || !precio || precio < 1) {
-    toast('Completa nombre y precio válidos');
-    return;
-  }
+function agregarCard(cat) {
+  const nombre = document.getElementById(`add-${cat}-nombre`).value.trim();
+  const img    = document.getElementById(`add-${cat}-img`).value.trim();
+  const desc   = document.getElementById(`add-${cat}-desc`).value.trim();
+  const precio = parseInt(document.getElementById(`add-${cat}-precio`).value);
+  if (!nombre || !precio || precio < 1) { toast('Completa al menos el nombre y el precio'); return; }
   const lista = getMenu(cat);
-  lista.push({ nombre, precio });
+  lista.push({ nombre, precio, desc, img: img || FB });
   setMenu(cat, lista);
   renderMenu(cat);
-  document.getElementById(pref + '-nombre').value = '';
-  document.getElementById(pref + '-precio').value = '';
-  toast(`"${nombre}" agregado al menú ✓`);
+  toast(`"${nombre}" agregado ✓`);
 }
 
-function eliminarItem(cat, idx) {
+function editarCard(cat, idx) {
+  const item = getMenu(cat)[idx];
+  const card = document.getElementById(`mcard-${cat}-${idx}`);
+  card.classList.add('edit-mode');
+  card.innerHTML = `
+    <div style="padding:14px 18px 10px;">
+      <input    class="card-edit-input"            id="edit-${cat}-${idx}-nombre"  value="${item.nombre.replace(/"/g,'&quot;')}" placeholder="Nombre">
+      <input    class="card-edit-input"            id="edit-${cat}-${idx}-img"     value="${(item.img||'').replace(/"/g,'&quot;')}" placeholder="URL imagen">
+      <textarea class="card-edit-input card-edit-area" id="edit-${cat}-${idx}-desc" placeholder="Descripción">${item.desc||''}</textarea>
+    </div>
+    <div class="admin-card-footer">
+      <input class="card-edit-input" id="edit-${cat}-${idx}-precio"
+             type="number" value="${item.precio}" placeholder="Precio $"
+             style="width:90px;margin:0;">
+      <div class="admin-card-btns">
+        <button class="btn-card-save"   onclick="guardarCard('${cat}',${idx})">💾 Guardar</button>
+        <button class="btn-card-cancel" onclick="renderMenu('${cat}')">✕ Cancelar</button>
+      </div>
+    </div>
+  `;
+}
+
+function guardarCard(cat, idx) {
+  const nombre = document.getElementById(`edit-${cat}-${idx}-nombre`).value.trim();
+  const img    = document.getElementById(`edit-${cat}-${idx}-img`).value.trim();
+  const desc   = document.getElementById(`edit-${cat}-${idx}-desc`).value.trim();
+  const precio = parseInt(document.getElementById(`edit-${cat}-${idx}-precio`).value);
+  if (!nombre || !precio || precio < 1) { toast('Completa nombre y precio válidos'); return; }
   const lista = getMenu(cat);
+  lista[idx] = { nombre, precio, desc, img: img || FB };
+  setMenu(cat, lista);
+  renderMenu(cat);
+  toast(`"${nombre}" actualizado ✓`);
+}
+
+function eliminarCard(cat, idx) {
+  const lista  = getMenu(cat);
   const nombre = lista[idx].nombre;
+  if (!confirm(`¿Eliminar "${nombre}"?`)) return;
   lista.splice(idx, 1);
   setMenu(cat, lista);
   renderMenu(cat);
-  toast(`"${nombre}" eliminado del menú`);
+  toast(`"${nombre}" eliminado`);
 }
 
 // ════════════════════════════════════════
@@ -1162,13 +1551,122 @@ function ciclarMesa(num) {
 }
 
 // ════════════════════════════════════════
+// ÓRDENES POR CLIENTE
+// ════════════════════════════════════════
+function getOrdenes() {
+  return JSON.parse(localStorage.getItem('ordenes_historial') || '[]');
+}
+
+function poblarFiltroClientes() {
+  const lista   = getOrdenes();
+  const select  = document.getElementById('filtro-cliente');
+  const actual  = select.value;
+  const clientes = [...new Set(lista.map(o => o.usuario).filter(Boolean))].sort();
+  select.innerHTML = '<option value="">— Todos los clientes —</option>';
+  clientes.forEach(c => {
+    const op = document.createElement('option');
+    op.value = c;
+    op.textContent = c;
+    if (c === actual) op.selected = true;
+    select.appendChild(op);
+  });
+}
+
+function renderOrdenes() {
+  const todos    = getOrdenes();
+  const filtro   = document.getElementById('filtro-cliente')?.value || '';
+  const lista    = filtro ? todos.filter(o => o.usuario === filtro) : todos;
+  const tbody    = document.getElementById('tbody-ordenes');
+  const empty    = document.getElementById('empty-ordenes');
+  const tabla    = document.getElementById('tabla-ordenes');
+  const contador = document.getElementById('contador-ordenes');
+
+  poblarFiltroClientes();
+
+  const totalOrdenes = lista.length;
+  const totalImporte = lista.reduce((s, o) => s + (o.total || 0), 0);
+  contador.textContent = filtro
+    ? `${totalOrdenes} orden${totalOrdenes !== 1 ? 'es' : ''} · $${totalImporte} total`
+    : `${todos.length} orden${todos.length !== 1 ? 'es' : ''}`;
+
+  if (lista.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    tabla.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  tabla.style.display = 'table';
+
+  let filas = '';
+  lista.forEach((orden, oi) => {
+    orden.items.forEach((item, ii) => {
+      filas += `<tr>
+        ${ii === 0
+          ? `<td rowspan="${orden.items.length}" style="color:rgba(255,255,255,0.35);font-size:12px;vertical-align:top;padding-top:16px;">#${oi + 1}</td>
+             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-weight:600;">${orden.usuario || '—'}</td>
+             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;color:rgba(255,255,255,0.55);">${orden.telefono || '—'}</td>
+             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.5);">${orden.fecha}</td>
+             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.45);">${orden.reservaInfo || '—'}</td>`
+          : ''}
+        <td>${item.nombre}</td>
+        <td><span class="badge" style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.25);color:rgba(212,175,55,0.8);text-transform:none;letter-spacing:0;">${item.categoria}</span></td>
+        <td style="color:var(--gold);font-weight:600;">$${item.precio}</td>
+      </tr>`;
+    });
+    filas += `
+      <tr style="background:rgba(212,175,55,0.04);">
+        <td colspan="8" style="text-align:right;padding:10px 16px;border-bottom:2px solid rgba(212,175,55,0.12);">
+          <span style="font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;">Total orden:</span>
+          <span style="color:var(--gold);font-size:17px;font-weight:700;margin-left:10px;font-family:'Playfair Display',serif;">$${orden.total}</span>
+        </td>
+      </tr>
+      <tr><td colspan="8" style="height:6px;"></td></tr>`;
+  });
+
+  tbody.innerHTML = filas;
+}
+
+function enviarCorreo() {
+  const filtro = document.getElementById('filtro-cliente')?.value || '';
+  const todos  = getOrdenes();
+  const lista  = filtro ? todos.filter(o => o.usuario === filtro) : todos;
+
+  if (lista.length === 0) { toast('No hay órdenes para enviar'); return; }
+
+  const asunto = filtro
+    ? `Resumen de órdenes – ${filtro} – Brasa Imperial`
+    : `Resumen de todas las órdenes – Brasa Imperial`;
+
+  let cuerpo = filtro
+    ? `Resumen de órdenes de ${filtro}\n\n`
+    : `Resumen de todas las órdenes\n\n`;
+
+  lista.forEach((o, i) => {
+    cuerpo += `Orden #${i + 1} — ${o.fecha}\n`;
+    cuerpo += `Cliente: ${o.usuario || '—'}  |  Tel: ${o.telefono || '—'}\n`;
+    cuerpo += `Reservación: ${o.reservaInfo || 'Sin reservación'}\n`;
+    o.items.forEach(it => { cuerpo += `  · ${it.nombre} ($${it.precio})\n`; });
+    cuerpo += `Total: $${o.total}\n\n`;
+  });
+
+  const totalGlobal = lista.reduce((s, o) => s + (o.total || 0), 0);
+  cuerpo += `─────────────────────\nTotal general: $${totalGlobal}`;
+
+  window.location.href = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+}
+
+// ════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════
 renderReservaciones();
+renderMenu('entradas');
 renderMenu('platillos');
 renderMenu('postres');
 renderMenu('bebidas');
 renderMesas();
+renderOrdenes();
 </script>
 
 </body>

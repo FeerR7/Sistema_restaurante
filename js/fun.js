@@ -23,9 +23,9 @@ const bebidasDefault = [
 ];
 
 const entradasDefault = [
-  {nombre:'Salada Tropical com Manga', precio:285, desc:'Ensalada tropical con mango, mezcla fresca de hojas verdes, mango dulce y aderezo cítrico.', img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'},
-  {nombre:'Carpaccio de Carne', precio:320, desc:'Carpaccio de res con láminas finas, aceite de oliva, limón y queso.', img:'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=600&q=80'},
-  {nombre:'Camarão na Moranga', precio:380, desc:'Camarones en calabaza con cremoso guiso servido dentro de una calabaza.', img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=600&q=80'}
+  {nombre:'Salada Tropical con Manga', precio:285, desc:'Mezcla fresca de hojas verdes, mango dulce y aderezo cítrico.', img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'},
+  {nombre:'Carpaccio de Carne', precio:320, desc:'Láminas finas de res con aceite de oliva, limón y queso.', img:'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=600&q=80'},
+  {nombre:'Camarão na Moranga', precio:380, desc:'Cremoso guiso de camarones servido dentro de una calabaza.', img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=600&q=80'}
 ];
 
 const platillos = JSON.parse(localStorage.getItem('menu_platillos') || 'null') || platillosDefault;

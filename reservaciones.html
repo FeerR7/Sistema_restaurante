@@ -456,8 +456,8 @@
   <!-- GRUPO DE BOTONES SUPERIORES DERECHOS -->
   <div class="hero-btns-right">
     <a href="admin.html" class="btn-admin" id="btn-admin" style="display:none;">⚙ Admin</a>
-    <button class="btn-hero-user" id="btn-mi-perfil" style="display:none;" onclick="abrirPerfil()">👤 Mi Perfil</button>
-    <button class="btn-hero-user btn-ordenar-estilo" id="btn-ordenar-btn" style="display:none;" onclick="abrirOrdenar()">🍽 Ordenar</button>
+    <button class="btn-hero-user" id="btn-mi-perfil" style="display:none;" onclick="irAPerfil()">👤 Mi Perfil</button>
+    <button class="btn-hero-user btn-ordenar-estilo" id="btn-ordenar-btn" style="display:none;" onclick="irAOrdenar()">🍽 Ordenar</button>
   </div>
 
   <div class="hero-reserva-content">
@@ -516,8 +516,8 @@
         <label>Nombre completo</label>
         <input type="text" id="reg-nombre" placeholder="Tu nombre">
 
-        <label>Edad</label>
-        <input type="number" id="reg-edad" placeholder="Tu edad" min="18" max="99">
+        <label>Número de teléfono</label>
+        <input type="tel" id="reg-telefono" placeholder="Ej. 5512345678" maxlength="15">
 
         <div class="divider"><span>Registrarse con</span></div>
 
@@ -740,12 +740,13 @@
   }
 
   function registrar() {
-    const nombre = document.getElementById('reg-nombre').value.trim();
-    const edad   = document.getElementById('reg-edad').value.trim();
-    if (!nombre || !edad) {
-      alert('Por favor completa tu nombre y edad para registrarte.');
+    const nombre    = document.getElementById('reg-nombre').value.trim();
+    const telefono  = document.getElementById('reg-telefono').value.trim();
+    if (!nombre || !telefono) {
+      alert('Por favor completa tu nombre y número de teléfono para registrarte.');
       return;
     }
+    localStorage.setItem('telefonoActual', telefono);
     activarSesion(nombre, `Bienvenido/a, ${nombre}`);
   }
 
@@ -754,6 +755,7 @@
   // ═══════════════════════════════════════════
   function activarSesion(nombre, badgeTexto) {
     usuarioActual = nombre;
+    localStorage.setItem('usuarioActual', nombre);
     // Panel de reserva
     const panel = document.getElementById('reserva-panel');
     const badge = document.getElementById('sesion-badge');
@@ -791,6 +793,8 @@
     const nueva = {
       id: Date.now(),
       usuario: usuarioActual,
+      nombre: usuarioActual,
+      telefono: localStorage.getItem('telefonoActual') || '',
       fecha: fechaLegible,
       hora: horasMap[hora],
       personas,
@@ -1009,6 +1013,9 @@
   // ═══════════════════════════════════════════
   //  UTILIDADES
   // ═══════════════════════════════════════════
+  function irAPerfil()  { window.location.href = 'Miperfil.html'; }
+  function irAOrdenar() { window.location.href = 'Ordenar.html';  }
+
   function capitalizar(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function limId(s) { return s.replace(/[^a-zA-Z0-9]/g, '_'); }
 </script>
