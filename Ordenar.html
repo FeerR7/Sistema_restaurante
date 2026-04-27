@@ -3,1183 +3,269 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ordenar – Brasa Imperial</title>
+    <title>Ordenar — Brasa Imperial</title>
+    <link rel="stylesheet" href="css/style.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Montserrat:wght@300;400;600;700&amp;family=Roboto:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      :root {
-        --vino: #4b0f1a;
-        --vino-dark: #310a11;
-        --gold: #d4af37;
-        --gold-light: #f5e6c8;
-        --white: #ffffff;
-        --glass: rgba(255, 255, 255, 0.05);
-        --glass-border: rgba(255, 255, 255, 0.12);
-        --gold-glass: rgba(212, 175, 55, 0.08);
-        --gold-border: rgba(212, 175, 55, 0.22);
-      }
-
-      body {
-        font-family: "Montserrat", sans-serif;
-        background: linear-gradient(
-          160deg,
-          #1e0509 0%,
-          #310a11 50%,
-          #1e0509 100%
-        );
-        color: var(--white);
-        min-height: 100vh;
-      }
-
-      /* ── HERO / NAV ── */
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: rgba(30, 5, 9, 0.9);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid rgba(212, 175, 55, 0.12);
-        padding: 18px 40px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-      }
-
-      .topbar-left {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
-
-      .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 20px;
-        color: var(--gold-light);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-decoration: none;
-        text-transform: uppercase;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        border-radius: 30px;
-        transition: all 0.3s ease;
-      }
-
-      .back-link:hover {
-        background: rgba(212, 175, 55, 0.15);
-        border-color: var(--gold);
-        color: var(--gold);
-        transform: translateX(-3px);
-      }
-
-      .topbar-title {
-        font-family: "Playfair Display", serif;
-        font-size: 22px;
-        color: var(--gold-light);
-        letter-spacing: 2px;
-      }
-
-      .topbar-right {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .btn-perfil-top {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 20px;
-        color: var(--gold-light);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-decoration: none;
-        text-transform: uppercase;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        border-radius: 30px;
-        transition: all 0.3s ease;
-      }
-
-      .btn-perfil-top:hover {
-        background: rgba(212, 175, 55, 0.15);
-        border-color: var(--gold);
-        color: var(--gold);
-        transform: translateY(-2px);
-      }
-
-      .usuario-badge {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 16px;
-        background: rgba(212, 175, 55, 0.08);
-        border: 1px solid rgba(212, 175, 55, 0.25);
-        border-radius: 30px;
-        font-size: 12px;
-        color: rgba(212, 175, 55, 0.8);
-      }
-
-      .dot-verde {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #4ade80;
-        flex-shrink: 0;
-      }
-
-      /* ── HERO IMAGEN ── */
-      .hero-ordenar {
-        position: relative;
-        height: 220px;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .hero-ordenar img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: brightness(0.28);
-      }
-
-      .hero-ordenar-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to bottom, transparent 30%, #1e0509 100%);
-      }
-
-      .hero-ordenar-content {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-      }
-
-      .hero-ordenar-content h1 {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(28px, 5vw, 52px);
-        color: var(--gold-light);
-        letter-spacing: 4px;
-      }
-
-      .hero-ordenar-content p {
-        margin-top: 10px;
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.38);
-        letter-spacing: 3px;
-        text-transform: uppercase;
-      }
-
-      /* ── LAYOUT PRINCIPAL ── */
-      .layout {
-        display: flex;
-        gap: 0;
-        max-width: 1440px;
-        margin: 0 auto;
-        min-height: calc(100vh - 340px);
-      }
-
-      /* ── IZQUIERDA: CARTA ── */
-      .carta-panel {
-        flex: 1;
-        padding: 48px 40px 60px;
-        border-right: 1px solid rgba(212, 175, 55, 0.1);
-        overflow-y: auto;
-      }
-
-      /* SELECTOR DE RESERVACIÓN */
-      .reserva-selector {
-        margin-bottom: 40px;
-        padding: 20px 24px;
-        background: var(--glass);
-        border: 1px solid var(--glass-border);
-        border-radius: 14px;
-      }
-
-      .reserva-selector label {
-        display: block;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.38);
-        margin-bottom: 10px;
-      }
-
-      .reserva-selector select {
-        width: 100%;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(212, 175, 55, 0.22);
-        border-radius: 10px;
-        padding: 12px 16px;
-        color: var(--white);
-        font-size: 13px;
-        font-family: "Montserrat", sans-serif;
-        cursor: pointer;
-        appearance: none;
-        -webkit-appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4af37' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 14px center;
-      }
-
-      .reserva-selector select:focus {
-        outline: none;
-        border-color: var(--gold);
-      }
-      .reserva-selector select option {
-        background: #1a060c;
-      }
-
-      /* CATEGORÍA */
-      .cat-titulo {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin: 40px 0 20px;
-      }
-
-      .cat-titulo h2 {
-        font-family: "Playfair Display", serif;
-        font-size: 26px;
-        color: var(--gold);
-        font-weight: 400;
-        white-space: nowrap;
-      }
-
-      .cat-titulo-sub {
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.25);
-        margin-bottom: 2px;
-      }
-
-      .cat-titulo::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: rgba(212, 175, 55, 0.15);
-      }
-
-      /* GRID DE PLATILLOS */
-      .menu-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 18px;
-        margin-bottom: 12px;
-      }
-
-      /* CARD */
-      .menu-card {
-        background: rgba(0, 0, 0, 0.35);
-        border: 1px solid rgba(212, 175, 55, 0.1);
-        border-radius: 16px;
-        overflow: hidden;
-        cursor: pointer;
-        position: relative;
-        transition:
-          transform 0.25s ease,
-          border-color 0.25s ease,
-          box-shadow 0.25s ease;
-        user-select: none;
-      }
-
-      .menu-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(212, 175, 55, 0.35);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      }
-
-      .menu-card.seleccionado {
-        border-color: var(--gold);
-        background: rgba(212, 175, 55, 0.07);
-        box-shadow:
-          0 0 0 1px var(--gold),
-          0 12px 32px rgba(0, 0, 0, 0.45);
-      }
-
-      .check-badge {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: var(--gold);
-        color: var(--vino-dark);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        font-weight: 700;
-        z-index: 2;
-      }
-
-      .menu-card.seleccionado .check-badge {
-        display: flex;
-      }
-
-      .menu-card img {
-        width: 100%;
-        height: 130px;
-        object-fit: cover;
-        display: block;
-        filter: brightness(0.82);
-        transition: filter 0.25s;
-      }
-
-      .menu-card:hover img {
-        filter: brightness(0.95);
-      }
-
-      .card-body {
-        padding: 13px 15px 14px;
-      }
-
-      .card-nombre {
-        font-family: "Playfair Display", serif;
-        font-size: 14px;
-        color: var(--gold-light);
-        line-height: 1.35;
-        margin-bottom: 6px;
-      }
-
-      .card-desc {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.38);
-        line-height: 1.5;
-        margin-bottom: 10px;
-      }
-
-      .card-precio {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--gold);
-        font-family: "Montserrat", sans-serif;
-      }
-
-      /* ── DERECHA: RESUMEN ── */
-      .resumen-panel {
-        width: 360px;
-        flex-shrink: 0;
-        position: sticky;
-        top: 73px;
-        height: calc(100vh - 73px);
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        padding: 40px 28px 40px;
-        background: rgba(0, 0, 0, 0.25);
-        border-left: 1px solid rgba(212, 175, 55, 0.1);
-      }
-
-      .resumen-titulo {
-        font-family: "Playfair Display", serif;
-        font-size: 22px;
-        color: var(--gold-light);
-        margin-bottom: 4px;
-        letter-spacing: 1px;
-      }
-
-      .resumen-subtitulo {
-        font-size: 10px;
-        color: rgba(255, 255, 255, 0.28);
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-        margin-bottom: 28px;
-      }
-
-      /* DIVISOR DORADO */
-      .gold-divider {
-        width: 100%;
-        height: 1px;
-        background: rgba(212, 175, 55, 0.18);
-        margin: 20px 0;
-      }
-
-      /* LISTA DE SELECCIONADOS */
-      .items-lista {
-        flex: 1;
-        overflow-y: auto;
-        min-height: 80px;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(212, 175, 55, 0.2) transparent;
-      }
-
-      /* VACÍO */
-      .resumen-vacio {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        padding: 40px 20px;
-        color: rgba(255, 255, 255, 0.18);
-        font-size: 13px;
-        text-align: center;
-        letter-spacing: 0.5px;
-      }
-
-      .resumen-vacio-icon {
-        font-size: 36px;
-        opacity: 0.35;
-      }
-
-      /* ITEM SELECCIONADO */
-      .resumen-item {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        animation: fadeSlide 0.25s ease;
-      }
-
-      @keyframes fadeSlide {
-        from {
-          opacity: 0;
-          transform: translateY(6px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .resumen-item:last-child {
-        border-bottom: none;
-      }
-
-      .resumen-item-info {
-        flex: 1;
-      }
-
-      .resumen-item-nombre {
-        font-family: "Playfair Display", serif;
-        font-size: 13px;
-        color: var(--gold-light);
-        line-height: 1.35;
-        margin-bottom: 4px;
-      }
-
-      .resumen-item-cat {
-        font-size: 10px;
-        color: rgba(255, 255, 255, 0.32);
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-      }
-
-      .resumen-item-precio {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--gold);
-        font-family: "Montserrat", sans-serif;
-        white-space: nowrap;
-      }
-
-      .btn-quitar {
-        background: none;
-        border: none;
-        color: rgba(255, 255, 255, 0.2);
-        font-size: 16px;
-        cursor: pointer;
-        padding: 0 2px;
-        transition: color 0.2s;
-        line-height: 1;
-      }
-
-      .btn-quitar:hover {
-        color: #f87171;
-      }
-
-      /* SUBTOTAL SECTION */
-      .subtotal-section {
-        margin-top: auto;
-        padding-top: 20px;
-      }
-
-      .subtotal-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      .subtotal-row:last-of-type {
-        border-bottom: none;
-      }
-
-      .subtotal-label {
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.42);
-        letter-spacing: 0.5px;
-      }
-
-      .subtotal-val {
-        font-size: 14px;
-        font-weight: 600;
-        color: rgba(255, 255, 255, 0.7);
-        font-family: "Montserrat", sans-serif;
-      }
-
-      .total-final-label {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--gold-light);
-        letter-spacing: 1px;
-        text-transform: uppercase;
-      }
-
-      .total-final-val {
-        font-family: "Playfair Display", serif;
-        font-size: 28px;
-        color: var(--gold);
-        font-weight: 700;
-      }
-
-      /* BOTÓN CONFIRMAR */
-      .btn-confirmar {
-        width: 100%;
-        margin-top: 24px;
-        padding: 16px;
-        background: var(--gold);
-        color: var(--vino-dark);
-        border: none;
-        border-radius: 14px;
-        font-family: "Montserrat", sans-serif;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .btn-confirmar:hover {
-        background: var(--gold-light);
-        transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
-      }
-
-      .btn-confirmar:disabled {
-        opacity: 0.35;
-        cursor: not-allowed;
-        transform: none;
-        box-shadow: none;
-      }
-
-      /* MENSAJE ÉXITO */
-      .success-msg {
-        display: none;
-        margin-top: 16px;
-        padding: 16px 18px;
-        background: rgba(74, 222, 128, 0.08);
-        border: 1px solid rgba(74, 222, 128, 0.3);
-        border-radius: 12px;
-        color: #4ade80;
-        font-size: 13px;
-        text-align: center;
-        line-height: 1.6;
-        animation: fadeSlide 0.3s ease;
-      }
-
-      /* BOTÓN NUEVA ORDEN */
-      .btn-nueva-orden {
-        display: none;
-        width: 100%;
-        margin-top: 12px;
-        padding: 14px;
-        background: transparent;
-        color: var(--gold-light);
-        border: 1px solid rgba(212, 175, 55, 0.45);
-        border-radius: 14px;
-        font-family: "Montserrat", sans-serif;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .btn-nueva-orden:hover {
-        background: rgba(212, 175, 55, 0.1);
-        border-color: var(--gold);
-        color: var(--gold);
-        transform: translateY(-2px);
-      }
-
-      /* ── RESPONSIVE ── */
-      @media (max-width: 900px) {
-        .layout {
-          flex-direction: column;
-        }
-        .resumen-panel {
-          width: 100%;
-          position: static;
-          height: auto;
-          border-left: none;
-          border-top: 1px solid rgba(212, 175, 55, 0.12);
-        }
-        .topbar {
-          padding: 14px 20px;
-        }
-        .topbar-title {
-          display: none;
-        }
-        .carta-panel {
-          padding: 32px 20px 40px;
-        }
-        .menu-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      @media (max-width: 500px) {
-        .menu-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
   </head>
-  <body>
-    <!-- TOPBAR -->
-    <div class="topbar">
-      <div class="topbar-left">
-        <a href="reservaciones.html" class="back-link">← Volver</a>
-        <span class="topbar-title">Realizar Orden</span>
-      </div>
-      <div class="topbar-right">
-        <a href="Miperfil.html" class="btn-perfil-top">👤 Mi Perfil</a>
-        <div class="usuario-badge">
-          <span class="dot-verde"></span>
-          <span id="usuario-nombre">Invitado</span>
+  <body class="bg-ordenar">
+    <!-- ════════════════════════════════════════════════════════════
+       HEADER — barra superior + nav con hamburguesa
+       ════════════════════════════════════════════════════════════ -->
+    <header>
+      <!-- TOPBAR sticky bajo el nav -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <a href="reservaciones.html" class="topbar-back">← Volver</a>
+          <span class="topbar-title">Realizar Orden</span>
+        </div>
+        <div class="topbar-right">
+          <a href="Miperfil.html" class="btn-perfil-top">👤 Mi Perfil</a>
+          <div class="usuario-badge">
+            <span class="dot-verde"></span>
+            <span id="usuario-nombre">Invitado</span>
+          </div>
         </div>
       </div>
-    </div>
+    </header>
 
-    <!-- HERO -->
-    <div class="hero-ordenar">
-      <img
-        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&amp;q=80"
-        alt="Restaurante"
-      />
-      <div class="hero-ordenar-overlay"></div>
-      <div class="hero-ordenar-content">
-        <h1>Nuestra Carta</h1>
-        <p>Selecciona los platillos de tu preferencia</p>
-      </div>
-    </div>
+    <!-- ════════════════════════════════════════════════════════════
+       MAIN
+       ════════════════════════════════════════════════════════════ -->
+    <main>
+      <!-- HERO -->
+      <section class="hero-ordenar">
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&amp;q=80"
+          alt="Restaurante"
+        />
+        <div class="hero-ordenar-overlay"></div>
+        <div class="hero-ordenar-content">
+          <h1>Nuestra Carta</h1>
+          <p>Selecciona los platillos de tu preferencia</p>
+        </div>
+      </section>
 
-    <!-- LAYOUT PRINCIPAL -->
-    <div class="layout">
-      <!-- ════════════════════════════════════
-       IZQUIERDA: MENÚ COMPLETO
-  ════════════════════════════════════ -->
-      <div class="carta-panel">
-        <!-- SELECTOR RESERVACIÓN -->
-        <div class="reserva-selector">
-          <label>📅 Asociar a una reservación</label>
-          <select id="reserva-select">
-            <option value="">— Sin reservación asociada —</option>
-          </select>
+      <!-- LAYOUT -->
+      <section class="layout">
+        <!-- IZQUIERDA: MENÚ -->
+        <div class="carta-panel">
+          <div class="reserva-selector">
+            <label>📅 Asociar a una reservación</label>
+            <select id="reserva-select">
+              <option value="">— Sin reservación asociada —</option>
+            </select>
+          </div>
+
+          <div class="cat-titulo">
+            <div>
+              <div class="cat-titulo-sub">Primeira Parte</div>
+              <h2>Entradas</h2>
+            </div>
+          </div>
+          <div class="menu-grid-ord" id="grid-entradas"></div>
+
+          <div class="cat-titulo">
+            <div>
+              <div class="cat-titulo-sub">Pratos Principais</div>
+              <h2>Platos Fuertes</h2>
+            </div>
+          </div>
+          <div class="menu-grid-ord" id="grid-platos"></div>
+
+          <div class="cat-titulo">
+            <div>
+              <div class="cat-titulo-sub">Sobremesas</div>
+              <h2>Postres</h2>
+            </div>
+          </div>
+          <div class="menu-grid-ord" id="grid-postres"></div>
+
+          <div class="cat-titulo">
+            <div>
+              <div class="cat-titulo-sub">Bebidas Brasileiras</div>
+              <h2>Bebidas</h2>
+            </div>
+          </div>
+          <div class="menu-grid-ord" id="grid-bebidas"></div>
         </div>
 
-        <!-- ENTRADAS -->
-        <div class="cat-titulo">
-          <div>
-            <div class="cat-titulo-sub">Primeira Parte</div>
-            <h2>Entradas</h2>
-          </div>
-        </div>
-        <div class="menu-grid" id="grid-entradas"></div>
+        <!-- DERECHA: RESUMEN -->
+        <aside class="resumen-panel">
+          <div class="resumen-titulo">Tu Orden</div>
+          <div class="resumen-subtitulo">Platillos seleccionados</div>
 
-        <!-- PLATOS FUERTES -->
-        <div class="cat-titulo">
-          <div>
-            <div class="cat-titulo-sub">Pratos Principais</div>
-            <h2>Platos Fuertes</h2>
-          </div>
-        </div>
-        <div class="menu-grid" id="grid-platos"></div>
-
-        <!-- POSTRES -->
-        <div class="cat-titulo">
-          <div>
-            <div class="cat-titulo-sub">Sobremesas</div>
-            <h2>Postres</h2>
-          </div>
-        </div>
-        <div class="menu-grid" id="grid-postres"></div>
-
-        <!-- BEBIDAS -->
-        <div class="cat-titulo">
-          <div>
-            <div class="cat-titulo-sub">Bebidas Brasileiras</div>
-            <h2>Bebidas</h2>
-          </div>
-        </div>
-        <div class="menu-grid" id="grid-bebidas"></div>
-      </div>
-
-      <!-- ════════════════════════════════════
-       DERECHA: RESUMEN DE ORDEN
-  ════════════════════════════════════ -->
-      <div class="resumen-panel">
-        <div class="resumen-titulo">Tu Orden</div>
-        <div class="resumen-subtitulo">Platillos seleccionados</div>
-
-        <!-- LISTA DINÁMICA -->
-        <div class="items-lista" id="items-lista">
-          <div class="resumen-vacio" id="resumen-vacio">
-            <span class="resumen-vacio-icon">🍽</span>
-            Aún no has seleccionado ningún platillo
-          </div>
-        </div>
-
-        <div class="gold-divider"></div>
-
-        <!-- SUBTOTALES -->
-        <div class="subtotal-section">
-          <div class="subtotal-row" id="row-entradas" style="display: none">
-            <span class="subtotal-label">Entradas</span>
-            <span class="subtotal-val" id="sub-entradas">$0</span>
-          </div>
-          <div class="subtotal-row" id="row-platos" style="display: none">
-            <span class="subtotal-label">Platos Fuertes</span>
-            <span class="subtotal-val" id="sub-platos">$0</span>
-          </div>
-          <div class="subtotal-row" id="row-postres" style="display: none">
-            <span class="subtotal-label">Postres</span>
-            <span class="subtotal-val" id="sub-postres">$0</span>
-          </div>
-          <div class="subtotal-row" id="row-bebidas" style="display: none">
-            <span class="subtotal-label">Bebidas</span>
-            <span class="subtotal-val" id="sub-bebidas">$0</span>
+          <div class="items-lista" id="items-lista">
+            <div class="resumen-vacio" id="resumen-vacio">
+              <span class="resumen-vacio-icon">🍽</span>
+              Aún no has seleccionado ningún platillo
+            </div>
           </div>
 
           <div class="gold-divider"></div>
 
-          <div class="subtotal-row">
-            <span class="total-final-label">Total</span>
-            <span class="total-final-val" id="total-val">$0</span>
+          <div class="subtotal-section">
+            <div class="subtotal-row" id="row-entradas" style="display: none">
+              <span class="subtotal-label">Entradas</span>
+              <span class="subtotal-val" id="sub-entradas">$0</span>
+            </div>
+            <div class="subtotal-row" id="row-platos" style="display: none">
+              <span class="subtotal-label">Platos Fuertes</span>
+              <span class="subtotal-val" id="sub-platos">$0</span>
+            </div>
+            <div class="subtotal-row" id="row-postres" style="display: none">
+              <span class="subtotal-label">Postres</span>
+              <span class="subtotal-val" id="sub-postres">$0</span>
+            </div>
+            <div class="subtotal-row" id="row-bebidas" style="display: none">
+              <span class="subtotal-label">Bebidas</span>
+              <span class="subtotal-val" id="sub-bebidas">$0</span>
+            </div>
+
+            <div class="gold-divider"></div>
+
+            <div class="subtotal-row">
+              <span class="total-final-label">Total</span>
+              <span class="total-final-val" id="total-val">$0</span>
+            </div>
+
+            <button
+              class="btn-confirmar btn-confirmar-orden-side"
+              id="btn-confirmar"
+              onclick="confirmarOrden()"
+              disabled
+            >
+              Confirmar Orden
+            </button>
+
+            <div class="success-msg-ord" id="success-msg"></div>
+            <button
+              class="btn-nueva-orden"
+              id="btn-nueva-orden"
+              onclick="nuevaOrden()"
+            >
+              + Nueva Orden
+            </button>
           </div>
+        </aside>
+      </section>
+    </main>
 
-          <button
-            class="btn-confirmar"
-            id="btn-confirmar"
-            onclick="confirmarOrden()"
-            disabled
-          >
-            Confirmar Orden
-          </button>
+    <!-- ════════════════════════════════════════════════════════════
+         FOOTER — pie principal con marca, horarios, contacto y nav
+         ════════════════════════════════════════════════════════════ -->
+    <footer class="footer-principal">
+      <div class="footer-grid">
+        <!-- COL 1 — MARCA -->
+        <div class="footer-col footer-col-brand">
+          <div class="footer-logo-txt">Brasa Imperial</div>
+          <p class="footer-tagline">
+            Cocina brasileña de alta experiencia.<br />
+            La tradición del fuego elevada al arte.
+          </p>
+          <div class="footer-estrellas">
+            ⭐⭐ <span>Guía Michelin 2026</span>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
 
-          <div class="success-msg" id="success-msg"></div>
-          <button
-            class="btn-nueva-orden"
-            id="btn-nueva-orden"
-            onclick="nuevaOrden()"
-          >
-            + Nueva Orden
-          </button>
+        <!-- COL 2 — HORARIOS -->
+        <div class="footer-col">
+          <h4 class="footer-col-titulo">⏰ Horarios</h4>
+          <ul class="footer-lista">
+            <li>
+              <span class="footer-dia">Lunes - Domingo</span
+              ><span class="footer-hora">11:00 - 22:00</span>
+            </li>
+          </ul>
+          <div class="footer-nota">🎉 ¡Reservaciones de hasta 20 personas!</div>
+        </div>
+
+        <!-- COL 3 — CONTACTO -->
+        <div class="footer-col">
+          <h4 class="footer-col-titulo">📞 Contacto</h4>
+          <ul class="footer-lista footer-lista-contact">
+            <li>
+              <span class="contact-icon">📍</span>
+              <span
+                >Av. Presidente Masaryk 123,<br />Polanco, Ciudad de México,
+                CDMX</span
+              >
+            </li>
+            <li>
+              <span class="contact-icon">📞</span>
+              <a href="tel:+525635813390">+52 56 3581 3390</a>
+            </li>
+            <li>
+              <span class="contact-icon">✉</span>
+              <a href="mailto:contacto@brasaimperial.com"
+                >contacto@brasaimperial.com</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- COL 4 — NAVEGACIÓN -->
+        <div class="footer-col">
+          <h4 class="footer-col-titulo">🧭 Navega</h4>
+          <ul class="footer-nav-lista">
+            <li><a href="index.html#inicio">Inicio</a></li>
+            <li><a href="index.html#historia">Nuestra Historia</a></li>
+            <li><a href="index.html#menuComida">Menú</a></li>
+            <li><a href="reservaciones.html">Reservar Mesa</a></li>
+          </ul>
+          <div class="footer-divider-v"></div>
+          <a href="reservaciones.html" class="footer-cta">Reservar ahora →</a>
         </div>
       </div>
-    </div>
 
-    <script>
-      // ═══════════════════════════════════════════
-      //  ESTADO
-      // ═══════════════════════════════════════════
-      const usuario = localStorage.getItem("usuarioActual") || "Invitado";
-      document.getElementById("usuario-nombre").textContent = usuario;
-
-      let seleccionados = {}; // { nombre: { precio, categoria } }
-
-      // ═══════════════════════════════════════════
-      //  MENÚ COMPLETO
-      // ═══════════════════════════════════════════
-      const ENTRADAS = [
-        {
-          nombre: "Salada Tropical con Manga",
-          precio: 285,
-          cat: "Entradas",
-          desc: "Mezcla fresca de hojas verdes, mango dulce y aderezo cítrico.",
-          img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
-        },
-        {
-          nombre: "Carpaccio de Carne",
-          precio: 320,
-          cat: "Entradas",
-          desc: "Láminas finas de res con aceite de oliva, limón y queso.",
-          img: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=600&q=80",
-        },
-        {
-          nombre: "Camarão na Moranga",
-          precio: 380,
-          cat: "Entradas",
-          desc: "Cremoso guiso de camarones servido dentro de una calabaza.",
-          img: "https://images.unsplash.com/photo-1559742811-822873691df8?w=600&q=80",
-        },
-      ];
-
-      const PLATOS = [
-        {
-          nombre: "Filé Mignon ao Molho Madeira",
-          precio: 520,
-          cat: "Platos Fuertes",
-          desc: "Filete con salsa madera, corte suave y sabor intenso.",
-          img: "https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80",
-        },
-        {
-          nombre: "Peixe Grelhado",
-          precio: 460,
-          cat: "Platos Fuertes",
-          desc: "Filete fresco a la parrilla con toque de limón y hierbas.",
-          img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80",
-        },
-        {
-          nombre: "Picanha com Alho",
-          precio: 495,
-          cat: "Platos Fuertes",
-          desc: "Picaña con ajo, sabor intenso y jugoso a la brasa.",
-          img: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?w=600&q=80",
-        },
-      ];
-
-      const POSTRES = [
-        {
-          nombre: "Romeu e Julieta",
-          precio: 260,
-          cat: "Postres",
-          desc: "Queso con ate de guayaba, combinación dulce-salada tradicional.",
-          img: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80",
-        },
-        {
-          nombre: "Mousse de Maracujá",
-          precio: 275,
-          cat: "Postres",
-          desc: "Postre ligero, fresco y ligeramente ácido.",
-          img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80",
-        },
-        {
-          nombre: "Doce de Leite Cremoso",
-          precio: 290,
-          cat: "Postres",
-          desc: "Dulce de leche cremoso, suave y tradicional.",
-          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80",
-        },
-        {
-          nombre: "Sorvete de Coco",
-          precio: 260,
-          cat: "Postres",
-          desc: "Helado de coco, refrescante y tropical.",
-          img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80",
-        },
-        {
-          nombre: "Bolo de Coco Molhado",
-          precio: 300,
-          cat: "Postres",
-          desc: "Bizcocho suave de coco bañado en leche de coco.",
-          img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80",
-        },
-        {
-          nombre: "Manjar Branco com Calda",
-          precio: 310,
-          cat: "Postres",
-          desc: "Flan blanco con salsa de ciruela, cremoso y elegante.",
-          img: "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80",
-        },
-      ];
-
-      const BEBIDAS = [
-        {
-          nombre: "Caipirinha de Morango",
-          precio: 340,
-          cat: "Bebidas",
-          desc: "Caipirinha de fresa, variante frutal de la clásica.",
-          img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80",
-        },
-        {
-          nombre: "Cerveja Brasileira",
-          precio: 280,
-          cat: "Bebidas",
-          desc: "Cerveza brasileña, ideal para acompañar carnes.",
-          img: "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&q=80",
-        },
-        {
-          nombre: "Chá Gelado de Limão",
-          precio: 255,
-          cat: "Bebidas",
-          desc: "Té frío de limón, refrescante y ligero.",
-          img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
-        },
-        {
-          nombre: "Suco de Goiaba",
-          precio: 265,
-          cat: "Bebidas",
-          desc: "Jugo de guayaba, dulce y natural.",
-          img: "https://images.unsplash.com/photo-1622597467836-f3e4c55e9e1c?w=600&q=80",
-        },
-        {
-          nombre: "Batida de Maracujá",
-          precio: 330,
-          cat: "Bebidas",
-          desc: "Cóctel cremoso y tropical de maracuyá.",
-          img: "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=600&q=80",
-        },
-        {
-          nombre: "Suco de Abacaxi con Hortelã",
-          precio: 270,
-          cat: "Bebidas",
-          desc: "Jugo de piña con menta, refrescante con toque herbal.",
-          img: "https://images.unsplash.com/photo-1546173159-315724a31696?w=600&q=80",
-        },
-      ];
-
-      // ═══════════════════════════════════════════
-      //  ID LIMPIO PARA CARDS
-      // ═══════════════════════════════════════════
-      function limId(s) {
-        return s.replace(/[^a-zA-Z0-9]/g, "_");
-      }
-
-      // ═══════════════════════════════════════════
-      //  RENDER GRIDS
-      // ═══════════════════════════════════════════
-      function renderGrid(lista, gridId) {
-        const grid = document.getElementById(gridId);
-        grid.innerHTML = lista
-          .map(
-            (item) => `
-      <div class="menu-card" id="card-${limId(item.nombre)}"
-           onclick="toggleItem('${item.nombre.replace(/'/g, "\\'")}', ${item.precio}, '${item.cat}')">
-        <span class="check-badge">✓</span>
-        <img src="${item.img}" alt="${item.nombre}"
-             onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80'">
-        <div class="card-body">
-          <div class="card-nombre">${item.nombre}</div>
-          <div class="card-desc">${item.desc}</div>
-          <div class="card-precio">$${item.precio}</div>
-        </div>
+      <div class="footer-bottom">
+        <span>© 2026 Brasa Imperial · Todos los derechos reservados</span>
       </div>
-    `,
-          )
-          .join("");
-      }
+    </footer>
 
-      renderGrid(ENTRADAS, "grid-entradas");
-      renderGrid(PLATOS, "grid-platos");
-      renderGrid(POSTRES, "grid-postres");
-      renderGrid(BEBIDAS, "grid-bebidas");
-
-      // ═══════════════════════════════════════════
-      //  TOGGLE ITEM
-      // ═══════════════════════════════════════════
-      function toggleItem(nombre, precio, cat) {
-        const card = document.getElementById("card-" + limId(nombre));
-        if (seleccionados[nombre]) {
-          delete seleccionados[nombre];
-          card.classList.remove("seleccionado");
-        } else {
-          seleccionados[nombre] = { precio, categoria: cat };
-          card.classList.add("seleccionado");
-        }
-        actualizarResumen();
-      }
-
-      // ═══════════════════════════════════════════
-      //  ACTUALIZAR RESUMEN DERECHO
-      // ═══════════════════════════════════════════
-      function actualizarResumen() {
-        const items = Object.entries(seleccionados);
-        const vacio = document.getElementById("resumen-vacio");
-        const lista = document.getElementById("items-lista");
-        const btnOk = document.getElementById("btn-confirmar");
-
-        // Mostrar/ocultar vacío
-        vacio.style.display = items.length === 0 ? "flex" : "none";
-
-        // Limpiar items anteriores (excepto el vacio)
-        [...lista.children].forEach((c) => {
-          if (c !== vacio) c.remove();
-        });
-
-        // Subtotales por categoría
-        const subs = {
-          Entradas: 0,
-          "Platos Fuertes": 0,
-          Postres: 0,
-          Bebidas: 0,
-        };
-
-        items.forEach(([nombre, data]) => {
-          subs[data.categoria] = (subs[data.categoria] || 0) + data.precio;
-
-          const div = document.createElement("div");
-          div.className = "resumen-item";
-          div.innerHTML = `
-        <div class="resumen-item-info">
-          <div class="resumen-item-nombre">${nombre}</div>
-          <div class="resumen-item-cat">${data.categoria}</div>
-        </div>
-        <span class="resumen-item-precio">$${data.precio}</span>
-        <button class="btn-quitar" onclick="quitarItem('${nombre.replace(/'/g, "\\'")}')">✕</button>
-      `;
-          lista.appendChild(div);
-        });
-
-        // Mostrar subtotales por categoría
-        const catMap = {
-          Entradas: ["row-entradas", "sub-entradas"],
-          "Platos Fuertes": ["row-platos", "sub-platos"],
-          Postres: ["row-postres", "sub-postres"],
-          Bebidas: ["row-bebidas", "sub-bebidas"],
-        };
-        Object.entries(catMap).forEach(([cat, [rowId, valId]]) => {
-          const row = document.getElementById(rowId);
-          row.style.display = subs[cat] > 0 ? "flex" : "none";
-          document.getElementById(valId).textContent = `$${subs[cat]}`;
-        });
-
-        // Total
-        const total = items.reduce((s, [, d]) => s + d.precio, 0);
-        document.getElementById("total-val").textContent = `$${total}`;
-
-        // Habilitar/deshabilitar botón
-        btnOk.disabled = items.length === 0;
-      }
-
-      function quitarItem(nombre) {
-        delete seleccionados[nombre];
-        const card = document.getElementById("card-" + limId(nombre));
-        if (card) card.classList.remove("seleccionado");
-        actualizarResumen();
-      }
-
-      // ═══════════════════════════════════════════
-      //  CARGAR RESERVACIONES EN SELECT
-      // ═══════════════════════════════════════════
-      function cargarReservas() {
-        const select = document.getElementById("reserva-select");
-        const todas = JSON.parse(localStorage.getItem("reservaciones") || "[]");
-        const mis = todas.filter((r) => !r.usuario || r.usuario === usuario);
-        select.innerHTML =
-          '<option value="">— Sin reservación asociada —</option>';
-        mis.forEach((r) => {
-          const op = document.createElement("option");
-          op.value = r.id;
-          op.textContent = `${r.fecha} · ${r.hora} · ${r.personas} persona(s)`;
-          select.appendChild(op);
-        });
-      }
-      cargarReservas();
-
-      // ═══════════════════════════════════════════
-      //  CONFIRMAR ORDEN
-      // ═══════════════════════════════════════════
-      function confirmarOrden() {
-        const items = Object.entries(seleccionados);
-        if (items.length === 0) return;
-
-        const sel = document.getElementById("reserva-select");
-        const reservaId = sel.value;
-        const reservaInfo = reservaId
-          ? sel.options[sel.selectedIndex].text
-          : "Sin reservación";
-        const total = items.reduce((s, [, d]) => s + d.precio, 0);
-
-        const ordenes = JSON.parse(
-          localStorage.getItem("ordenes_historial") || "[]",
-        );
-        ordenes.push({
-          id: Date.now(),
-          usuario,
-          telefono: localStorage.getItem("telefonoActual") || "",
-          fecha: new Date().toLocaleDateString("es-MX", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          }),
-          reservaId,
-          reservaInfo,
-          items: items.map(([nombre, d]) => ({
-            nombre,
-            precio: d.precio,
-            categoria: d.categoria,
-          })),
-          total,
-        });
-        localStorage.setItem("ordenes_historial", JSON.stringify(ordenes));
-
-        // Mostrar mensaje de éxito de forma permanente
-        const msg = document.getElementById("success-msg");
-        msg.style.display = "block";
-        msg.innerHTML = `✅ <strong>¡Orden confirmada!</strong><br>${items.length} platillo(s) · Total: <strong>$${total}</strong>`;
-
-        // Ocultar botón confirmar y mostrar botón nueva orden
-        document.getElementById("btn-confirmar").style.display = "none";
-        document.getElementById("btn-nueva-orden").style.display = "block";
-
-        // Bloquear las cards del menú para que no se puedan deseleccionar
-        document.querySelectorAll(".menu-card").forEach((c) => {
-          c.style.pointerEvents = "none";
-          c.style.opacity = c.classList.contains("seleccionado") ? "1" : "0.4";
-        });
-
-        // Quitar botones ✕ del resumen (la orden ya fue guardada)
-        document.querySelectorAll(".btn-quitar").forEach((b) => b.remove());
-      }
-
-      // ═══════════════════════════════════════════
-      //  NUEVA ORDEN — resetea todo el panel
-      // ═══════════════════════════════════════════
-      function nuevaOrden() {
-        // Limpiar selección
-        Object.keys(seleccionados).forEach((n) => {
-          const card = document.getElementById("card-" + limId(n));
-          if (card) card.classList.remove("seleccionado");
-        });
-        seleccionados = {};
-
-        // Restaurar cards del menú
-        document.querySelectorAll(".menu-card").forEach((c) => {
-          c.style.pointerEvents = "";
-          c.style.opacity = "";
-        });
-
-        // Ocultar mensaje y botón nueva orden, mostrar botón confirmar
-        document.getElementById("success-msg").style.display = "none";
-        document.getElementById("btn-nueva-orden").style.display = "none";
-        document.getElementById("btn-confirmar").style.display = "";
-
-        // Recargar reservaciones por si se agregó una nueva
-        cargarReservas();
-
-        // Actualizar resumen vacío
-        actualizarResumen();
-      }
-    </script>
+    <!-- Módulos JS -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/menu-data.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/ordenar.js"></script>
   </body>
 </html>

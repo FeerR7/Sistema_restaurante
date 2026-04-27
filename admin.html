@@ -1,1673 +1,484 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel Administrador – Brasa Imperial</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --vino: #4b0f1a;
-  --vino-dark: #310a11;
-  --gold: #d4af37;
-  --gold-light: #f5e6c8;
-  --white: #ffffff;
-  --glass: rgba(255,255,255,0.07);
-  --glass-border: rgba(255,255,255,0.15);
-  --green: #22c55e;
-  --red: #ef4444;
-  --yellow: #eab308;
-}
-
-body {
-  font-family: 'Montserrat', sans-serif;
-  background: var(--vino-dark);
-  color: var(--white);
-  min-height: 100vh;
-}
-
-/* ── HEADER ── */
-.admin-header {
-  background: rgba(0,0,0,0.5);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 20px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.admin-header h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  color: var(--gold-light);
-  letter-spacing: 2px;
-}
-
-.admin-header .back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 20px;
-  border: 1px solid rgba(212,175,55,0.4);
-  border-radius: 30px;
-  color: var(--gold-light);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: rgba(255,255,255,0.06);
-  transition: all 0.3s;
-}
-
-.admin-header .back-btn:hover {
-  background: rgba(212,175,55,0.15);
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* ── TABS NAVEGACIÓN ── */
-.tabs-nav {
-  display: flex;
-  gap: 0;
-  padding: 32px 40px 0;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.tab-btn {
-  padding: 14px 32px;
-  background: transparent;
-  border: none;
-  border-bottom: 3px solid transparent;
-  color: rgba(255,255,255,0.45);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.tab-btn.active {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
-}
-
-.tab-btn:hover:not(.active) {
-  color: rgba(255,255,255,0.75);
-}
-
-/* ── CONTENIDO TABS ── */
-.tab-content { display: none; padding: 40px; }
-.tab-content.active { display: block; }
-
-/* ── TARJETA PANEL ── */
-.panel-card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  backdrop-filter: blur(12px);
-  overflow: hidden;
-  margin-bottom: 32px;
-}
-
-.panel-card-header {
-  padding: 22px 28px;
-  border-bottom: 1px solid var(--glass-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.panel-card-header h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  color: var(--gold-light);
-  font-weight: 400;
-}
-
-.panel-card-body { padding: 28px; }
-
-/* ── TABLA RESERVACIONES ── */
-.tabla-reservas {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.tabla-reservas th {
-  text-align: left;
-  padding: 12px 16px;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.tabla-reservas td {
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  vertical-align: middle;
-}
-
-.tabla-reservas tr:last-child td { border-bottom: none; }
-
-.tabla-reservas tr:hover td {
-  background: rgba(255,255,255,0.03);
-}
-
-/* BADGES DE ESTADO */
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.badge-pendiente  { background: rgba(234,179,8,0.15);  color: #eab308; border: 1px solid rgba(234,179,8,0.3); }
-.badge-confirmada { background: rgba(34,197,94,0.15);  color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
-.badge-rechazada  { background: rgba(239,68,68,0.15);  color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
-
-/* ACCIONES */
-.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.btn-accion {
-  padding: 6px 14px;
-  border-radius: 8px;
-  border: 1px solid;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
-  transition: all 0.2s;
-}
-
-.btn-confirmar-res { background: rgba(34,197,94,0.1);  color: #22c55e; border-color: rgba(34,197,94,0.35); }
-.btn-rechazar-res  { background: rgba(239,68,68,0.1);  color: #ef4444; border-color: rgba(239,68,68,0.35); }
-.btn-editar-res    { background: rgba(212,175,55,0.1); color: var(--gold); border-color: rgba(212,175,55,0.35); }
-.btn-eliminar-res  { background: rgba(239,68,68,0.08); color: #f87171; border-color: rgba(239,68,68,0.25); }
-
-.btn-accion:hover { opacity: 0.8; transform: translateY(-1px); }
-
-/* ── MODAL EDICIÓN ── */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 200;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-overlay.visible { display: flex; }
-
-.modal-box {
-  background: #1e0a10;
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  padding: 36px;
-  width: 480px;
-  max-width: 95vw;
-}
-
-.modal-box h3 {
-  font-family: 'Playfair Display', serif;
-  color: var(--gold-light);
-  font-size: 20px;
-  margin-bottom: 24px;
-}
-
-.modal-campo { margin-bottom: 18px; }
-
-.modal-campo label {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.45);
-  margin-bottom: 6px;
-}
-
-.modal-campo input, .modal-campo select {
-  width: 100%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  padding: 12px 16px;
-  color: var(--white);
-  font-size: 14px;
-  font-family: 'Montserrat', sans-serif;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.modal-campo input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-  cursor: pointer;
-}
-
-.modal-campo input:focus, .modal-campo select:focus {
-  outline: none;
-  border-color: var(--gold);
-}
-
-.modal-campo select option { background: var(--vino-dark); }
-
-.modal-select-wrapper {
-  position: relative;
-}
-
-.modal-select-arrow {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--gold);
-  pointer-events: none;
-  font-size: 15px;
-}
-
-.modal-btns { display: flex; gap: 12px; margin-top: 28px; }
-
-.btn-modal-ok {
-  flex: 1;
-  padding: 12px;
-  background: var(--gold);
-  color: var(--vino-dark);
-  border: none;
-  border-radius: 10px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.btn-modal-ok:hover { background: var(--gold-light); }
-
-.btn-modal-cancel {
-  flex: 1;
-  padding: 12px;
-  background: transparent;
-  color: rgba(255,255,255,0.5);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.btn-modal-cancel:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
-
-/* ── MENÚ ADMIN ── */
-.menu-categoria { margin-bottom: 36px; }
-
-.menu-categoria h3 {
-  font-family: 'Playfair Display', serif;
-  color: var(--gold);
-  font-size: 18px;
-  font-weight: 400;
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.menu-lista { list-style: none; }
-
-.menu-lista li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  font-size: 14px;
-}
-
-.menu-lista li:last-child { border-bottom: none; }
-
-.menu-lista .item-nombre { color: var(--white); }
-.menu-lista .item-precio { color: var(--gold); font-weight: 600; }
-
-.btn-eliminar-item {
-  background: rgba(239,68,68,0.1);
-  color: #ef4444;
-  border: 1px solid rgba(239,68,68,0.3);
-  border-radius: 8px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-family: 'Montserrat', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-eliminar-item:hover { background: rgba(239,68,68,0.2); }
-
-.form-agregar {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-  flex-wrap: wrap;
-}
-
-.form-agregar input {
-  flex: 1;
-  min-width: 140px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  padding: 10px 14px;
-  color: var(--white);
-  font-size: 14px;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.form-agregar input:focus { outline: none; border-color: var(--gold); }
-
-.btn-agregar {
-  padding: 10px 22px;
-  background: var(--gold);
-  color: var(--vino-dark);
-  border: none;
-  border-radius: 10px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s;
-  white-space: nowrap;
-}
-
-.btn-agregar:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-/* ── MESAS ── */
-.mesas-controles {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.leyenda {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.leyenda-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: rgba(255,255,255,0.6);
-}
-
-.leyenda-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-}
-
-.dot-libre    { background: rgba(34,197,94,0.6);  border: 1px solid #22c55e; }
-.dot-ocupada  { background: rgba(239,68,68,0.6);  border: 1px solid #ef4444; }
-.dot-reservada{ background: rgba(234,179,8,0.6);  border: 1px solid #eab308; }
-
-.mesas-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 16px;
-}
-
-.mesa-card {
-  aspect-ratio: 1;
-  border-radius: 14px;
-  border: 2px solid;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: all 0.25s;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  position: relative;
-}
-
-.mesa-card:hover { transform: scale(1.05); }
-
-.mesa-card.libre {
-  background: rgba(34,197,94,0.1);
-  border-color: rgba(34,197,94,0.45);
-  color: #22c55e;
-}
-
-.mesa-card.ocupada {
-  background: rgba(239,68,68,0.1);
-  border-color: rgba(239,68,68,0.45);
-  color: #ef4444;
-}
-
-.mesa-card.reservada {
-  background: rgba(234,179,8,0.1);
-  border-color: rgba(234,179,8,0.45);
-  color: #eab308;
-}
-
-.mesa-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.mesa-icono { font-size: 20px; }
-
-/* BOTÓN ASIGNAR MESA */
-.btn-asignar-mesa {
-  background: rgba(99,102,241,0.12);
-  color: #a5b4fc;
-  border: 1px solid rgba(99,102,241,0.35);
-}
-.btn-asignar-mesa:hover { background: rgba(99,102,241,0.22); }
-
-/* BADGE MESA */
-.badge-mesa {
-  display: inline-block;
-  padding: 3px 10px;
-  background: rgba(234,179,8,0.12);
-  border: 1px solid rgba(234,179,8,0.35);
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #eab308;
-  letter-spacing: 0.5px;
-}
-
-/* MINI GRID DE MESAS EN MODAL */
-.mesas-grid-mini {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  max-height: 280px;
-  overflow-y: auto;
-}
-
-.mesa-mini {
-  aspect-ratio: 1;
-  border-radius: 10px;
-  border: 2px solid;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-.mesa-mini:hover { transform: scale(1.08); }
-
-.mesa-mini.libre {
-  background: rgba(34,197,94,0.15);
-  border-color: #22c55e;
-  color: #22c55e;
-}
-
-.mesa-mini.ocupada {
-  background: rgba(239,68,68,0.15);
-  border-color: #ef4444;
-  color: #ef4444;
-  cursor: not-allowed;
-}
-
-.mesa-mini.reservada {
-  background: rgba(234,179,8,0.15);
-  border-color: #eab308;
-  color: #eab308;
-  cursor: not-allowed;
-}
-
-.mesa-mini.actual {
-  background: rgba(59,130,246,0.18);
-  border-color: #3b82f6;
-  color: #3b82f6;
-  cursor: pointer;
-}
-
-.mesa-mini-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-/* TOAST */
-.toast {
-  position: fixed;
-  bottom: 32px;
-  right: 32px;
-  background: #1a0810;
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 14px 22px;
-  color: var(--gold-light);
-  font-size: 14px;
-  z-index: 300;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.4s;
-  pointer-events: none;
-}
-
-.toast.show { opacity: 1; transform: translateY(0); }
-
-/* EMPTY STATE */
-.empty-state {
-  text-align: center;
-  padding: 48px 20px;
-  color: rgba(255,255,255,0.3);
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.empty-state p { margin-top: 10px; }
-
-/* ════════════════════════════════════════
-   ADMIN MENU CARDS
-════════════════════════════════════════ */
-.admin-menu-seccion { margin-bottom: 52px; }
-
-.admin-menu-cat-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 22px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(212,175,55,0.15);
-}
-
-.admin-menu-cat-header h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  color: var(--gold);
-  font-weight: 400;
-}
-
-.admin-menu-cat-header span {
-  font-size: 12px;
-  color: rgba(255,255,255,0.3);
-  letter-spacing: 1px;
-}
-
-.admin-menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-/* CARD BASE */
-.menu-item {
-  background: rgba(0,0,0,0.45);
-  border: 1px solid rgba(212,175,55,0.18);
-  border-radius: 18px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  text-align: left;
-}
-
-.menu-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
-  border-color: rgba(212,175,55,0.38);
-}
-
-.menu-item-titulo {
-  padding: 16px 18px 12px;
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  color: #f5e6c8;
-  letter-spacing: 0.5px;
-  line-height: 1.3;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-.menu-item-img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  display: block;
-  filter: brightness(0.88);
-  transition: filter 0.3s;
-}
-
-.menu-item:hover .menu-item-img { filter: brightness(1); }
-
-.menu-item-desc {
-  padding: 12px 18px 8px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.5);
-  font-family: 'Montserrat', sans-serif;
-  line-height: 1.6;
-  flex: 1;
-}
-
-.admin-card-footer {
-  padding: 0 18px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-}
-
-.menu-item-precio {
-  display: inline-block;
-  padding: 6px 16px;
-  background: rgba(212,175,55,0.12);
-  border: 1px solid rgba(212,175,55,0.4);
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--gold);
-  font-family: 'Montserrat', sans-serif;
-  letter-spacing: 0.5px;
-}
-
-.admin-card-btns { display: flex; gap: 6px; }
-
-.btn-card-edit {
-  padding: 6px 13px;
-  border-radius: 8px;
-  border: 1px solid rgba(212,175,55,0.35);
-  background: rgba(212,175,55,0.08);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 600;
-  font-family: 'Montserrat', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-card-edit:hover { background: rgba(212,175,55,0.18); transform: translateY(-1px); }
-
-.btn-card-del {
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(239,68,68,0.3);
-  background: rgba(239,68,68,0.08);
-  color: #f87171;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-card-del:hover { background: rgba(239,68,68,0.18); transform: translateY(-1px); }
-
-/* MODO EDICIÓN */
-.menu-item.edit-mode { border-color: rgba(212,175,55,0.55); box-shadow: 0 0 0 1px rgba(212,175,55,0.2); }
-
-.card-edit-input {
-  display: block;
-  width: 100%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(212,175,55,0.22);
-  border-radius: 8px;
-  padding: 9px 12px;
-  color: #fff;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.card-edit-input:focus { outline: none; border-color: var(--gold); }
-.card-edit-area { resize: vertical; min-height: 68px; }
-
-.btn-card-save {
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: none;
-  background: var(--gold);
-  color: var(--vino-dark);
-  font-size: 12px;
-  font-weight: 700;
-  font-family: 'Montserrat', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-card-save:hover { background: var(--gold-light); }
-
-.btn-card-cancel {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.15);
-  background: transparent;
-  color: rgba(255,255,255,0.45);
-  font-size: 12px;
-  font-family: 'Montserrat', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-card-cancel:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
-
-/* CARD PLACEHOLDER — nueva entrada */
-.menu-item-add {
-  border: 2px dashed rgba(212,175,55,0.28) !important;
-  background: rgba(212,175,55,0.03) !important;
-  transform: none !important;
-}
-
-.menu-item-add:hover { border-color: rgba(212,175,55,0.5) !important; background: rgba(212,175,55,0.06) !important; }
-
-.add-img-zone {
-  width: 100%;
-  height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  color: rgba(212,175,55,0.3);
-  background: rgba(0,0,0,0.18);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.add-input {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px;
-  padding: 9px 12px;
-  color: rgba(255,255,255,0.85);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  display: block;
-}
-
-.add-input:focus { outline: none; border-color: rgba(212,175,55,0.5); }
-.add-input::placeholder { color: rgba(255,255,255,0.28); }
-
-.add-titulo  { margin: 12px 18px 8px; width: calc(100% - 36px); font-family: 'Playfair Display', serif; font-size: 14px; }
-.add-img-url { margin: 0 18px 8px;    width: calc(100% - 36px); font-size: 11px; }
-.add-desc    { margin: 0 18px 8px;    width: calc(100% - 36px); min-height: 58px; resize: vertical; }
-
-.add-precio-wrap {
-  padding: 0 18px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.add-precio { flex: 1; margin: 0; width: auto; }
-
-.btn-card-agregar {
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: none;
-  background: var(--gold);
-  color: var(--vino-dark);
-  font-size: 12px;
-  font-weight: 700;
-  font-family: 'Montserrat', sans-serif;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.25s;
-}
-
-.btn-card-agregar:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-@media(max-width:900px) { .admin-menu-grid { grid-template-columns: repeat(2,1fr); } }
-@media(max-width:600px) { .admin-menu-grid { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-
-<!-- HEADER -->
-<div class="admin-header">
-  <h1>⚙ Panel de Administrador</h1>
-  <a href="reservaciones.html" class="back-btn">← Volver</a>
-</div>
-
-<!-- TABS NAV -->
-<div class="tabs-nav">
-  <button class="tab-btn active" onclick="cambiarTab('reservaciones')">Reservaciones</button>
-  <button class="tab-btn" onclick="cambiarTab('menu')">Menú</button>
-  <button class="tab-btn" onclick="cambiarTab('mesas')">Mesas</button>
-  <button class="tab-btn" onclick="cambiarTab('ordenes')">Órdenes</button>
-</div>
-
-<!-- ═══════════════════════════════════════
-     TAB 1 — RESERVACIONES
-════════════════════════════════════════ -->
-<div class="tab-content active" id="tab-reservaciones">
-  <div class="panel-card">
-    <div class="panel-card-header">
-      <h2>Gestión de Reservaciones</h2>
-      <span id="contador-res" style="font-size:13px; color:rgba(255,255,255,0.4);"></span>
-    </div>
-    <div class="panel-card-body" style="padding:0;">
-      <table class="tabla-reservas" id="tabla-reservas">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Nombre</th>
-            <th>Teléfono</th>
-            <th>Fecha</th>
-            <th>Hora</th>
-            <th>Personas</th>
-            <th>Mesa</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-reservas"></tbody>
-      </table>
-      <div class="empty-state" id="empty-reservas" style="display:none;">
-        <div style="font-size:36px;">📋</div>
-        <p>No hay reservaciones registradas aún.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════
-     TAB 2 — MENÚ
-════════════════════════════════════════ -->
-<div class="tab-content" id="tab-menu">
-  <div class="panel-card">
-    <div class="panel-card-header">
-      <h2>Gestión del Menú</h2>
-      <span style="font-size:12px; color:rgba(255,255,255,0.35); letter-spacing:1px;">Los cambios se reflejan en brasil.html</span>
-    </div>
-    <div class="panel-card-body">
-
-      <div class="admin-menu-seccion">
-        <div class="admin-menu-cat-header">
-          <h3>🥗 Entradas</h3>
-          <span id="cnt-entradas"></span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Administrador — Brasa Imperial</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Montserrat:wght@300;400;600;700&amp;family=Roboto:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-admin">
+    <!-- ADMIN HEADER -->
+    <header>
+      <div class="admin-header">
+        <h1>⚙ Panel de Administrador</h1>
+        <div style="display: flex; gap: 10px">
+          <button class="back-btn" onclick="cerrarSesionAdmin()">
+            🚪 Cerrar sesión
+          </button>
+          <a href="reservaciones.html" class="back-btn">← Volver</a>
         </div>
-        <div class="admin-menu-grid" id="grid-entradas"></div>
       </div>
+    </header>
 
-      <div class="admin-menu-seccion">
-        <div class="admin-menu-cat-header">
-          <h3>🍽 Platos Fuertes</h3>
-          <span id="cnt-platillos"></span>
-        </div>
-        <div class="admin-menu-grid" id="grid-platillos"></div>
-      </div>
-
-      <div class="admin-menu-seccion">
-        <div class="admin-menu-cat-header">
-          <h3>🍮 Postres</h3>
-          <span id="cnt-postres"></span>
-        </div>
-        <div class="admin-menu-grid" id="grid-postres"></div>
-      </div>
-
-      <div class="admin-menu-seccion">
-        <div class="admin-menu-cat-header">
-          <h3>🍹 Bebidas</h3>
-          <span id="cnt-bebidas"></span>
-        </div>
-        <div class="admin-menu-grid" id="grid-bebidas"></div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════
-     TAB 3 — MESAS
-════════════════════════════════════════ -->
-<div class="tab-content" id="tab-mesas">
-  <div class="panel-card">
-    <div class="panel-card-header">
-      <h2>Estado de Mesas</h2>
-      <span style="font-size:12px; color:rgba(255,255,255,0.35);">Haz clic en una mesa para cambiar su estado</span>
-    </div>
-    <div class="panel-card-body">
-
-      <div class="mesas-controles">
-        <div class="leyenda">
-          <div class="leyenda-item"><div class="leyenda-dot dot-libre"></div> Libre</div>
-          <div class="leyenda-item"><div class="leyenda-dot dot-ocupada"></div> Ocupada</div>
-          <div class="leyenda-item"><div class="leyenda-dot dot-reservada"></div> Reservada</div>
-        </div>
-        <span id="resumen-mesas" style="font-size:13px; color:rgba(255,255,255,0.4); margin-left:auto;"></span>
-      </div>
-
-      <div class="mesas-grid" id="mesas-grid"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════
-     TAB 4 — ÓRDENES POR CLIENTE
-════════════════════════════════════════ -->
-<div class="tab-content" id="tab-ordenes">
-  <div class="panel-card">
-    <div class="panel-card-header">
-      <h2>Órdenes por Cliente</h2>
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <button id="btn-enviar-correo" onclick="enviarCorreo()"
-          style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;
-                 background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.4);
-                 border-radius:20px;color:var(--gold-light);font-family:'Montserrat',sans-serif;
-                 font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
-                 cursor:pointer;transition:all 0.3s;">
-          ✉ Enviar por Correo
+    <!-- ════════════════════════════════════════════════════════════════
+     MAIN
+     ════════════════════════════════════════════════════════════════ -->
+    <main>
+      <!-- TABS -->
+      <nav class="tabs-nav" aria-label="Pestañas administrador">
+        <button
+          class="tab-btn active"
+          data-tab="reservaciones"
+          onclick="cambiarTab('reservaciones', event)"
+        >
+          📅 Reservaciones
         </button>
-        <span id="contador-ordenes" style="font-size:13px; color:rgba(255,255,255,0.4);"></span>
-      </div>
-    </div>
-    <div style="padding:20px 28px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;">
-        <label style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);">
-          Filtrar por cliente:
-        </label>
-        <div style="position:relative;">
-          <select id="filtro-cliente" onchange="renderOrdenes()"
-            style="background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.25);
-                   border-radius:10px;padding:9px 36px 9px 14px;color:#fff;
-                   font-size:13px;font-family:'Montserrat',sans-serif;
-                   appearance:none;-webkit-appearance:none;cursor:pointer;min-width:220px;">
-            <option value="">— Todos los clientes —</option>
-          </select>
-          <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gold);pointer-events:none;font-size:13px;">▾</span>
+        <button
+          class="tab-btn"
+          data-tab="menu"
+          onclick="cambiarTab('menu', event)"
+        >
+          🍽 Menú
+        </button>
+        <button
+          class="tab-btn"
+          data-tab="mesas"
+          onclick="cambiarTab('mesas', event)"
+        >
+          🪑 Mesas
+        </button>
+        <button
+          class="tab-btn"
+          data-tab="ordenes"
+          onclick="cambiarTab('ordenes', event)"
+        >
+          🧾 Órdenes
+        </button>
+      </nav>
+
+      <!-- TAB 1 — RESERVACIONES -->
+      <section class="tab-content active" id="tab-reservaciones">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2>Gestión de Reservaciones</h2>
+            <span
+              id="contador-res"
+              style="font-size: 13px; color: rgba(255, 255, 255, 0.4)"
+            ></span>
+          </div>
+          <div class="panel-card-body" style="padding: 0; overflow-x: auto">
+            <table class="tabla-reservas" id="tabla-reservas">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Teléfono</th>
+                  <th>Fecha</th>
+                  <th>Hora</th>
+                  <th>Personas</th>
+                  <th>Mesa</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-reservas"></tbody>
+            </table>
+            <div class="empty-state" id="empty-reservas" style="display: none">
+              <div style="font-size: 36px">📋</div>
+              <p>No hay reservaciones registradas aún.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 — MENÚ -->
+      <section class="tab-content" id="tab-menu">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2>Gestión del Menú</h2>
+            <span
+              style="
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.35);
+                letter-spacing: 1px;
+              "
+            >
+              Los cambios se reflejan en index.html y Ordenar.html
+            </span>
+          </div>
+          <div class="panel-card-body">
+            <div class="admin-menu-seccion">
+              <div class="admin-menu-cat-header">
+                <h3>🥗 Entradas</h3>
+                <span id="cnt-entradas"></span>
+              </div>
+              <div class="admin-menu-grid" id="grid-entradas"></div>
+            </div>
+
+            <div class="admin-menu-seccion">
+              <div class="admin-menu-cat-header">
+                <h3>🍖 Platos Fuertes</h3>
+                <span id="cnt-platillos"></span>
+              </div>
+              <div class="admin-menu-grid" id="grid-platillos"></div>
+            </div>
+
+            <div class="admin-menu-seccion">
+              <div class="admin-menu-cat-header">
+                <h3>🍮 Postres</h3>
+                <span id="cnt-postres"></span>
+              </div>
+              <div class="admin-menu-grid" id="grid-postres"></div>
+            </div>
+
+            <div class="admin-menu-seccion">
+              <div class="admin-menu-cat-header">
+                <h3>🍹 Bebidas</h3>
+                <span id="cnt-bebidas"></span>
+              </div>
+              <div class="admin-menu-grid" id="grid-bebidas"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3 — MESAS -->
+      <section class="tab-content" id="tab-mesas">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2>Estado de Mesas — Checklist</h2>
+            <span style="font-size: 12px; color: rgba(255, 255, 255, 0.35)"
+              >Haz clic en una mesa para cambiar su estado</span
+            >
+          </div>
+          <div class="panel-card-body">
+            <div class="mesas-controles">
+              <div class="leyenda">
+                <div class="leyenda-item">
+                  <div class="leyenda-dot dot-libre"></div>
+                  Libre
+                </div>
+                <div class="leyenda-item">
+                  <div class="leyenda-dot dot-ocupada"></div>
+                  Ocupada
+                </div>
+                <div class="leyenda-item">
+                  <div class="leyenda-dot dot-reservada"></div>
+                  Reservada
+                </div>
+              </div>
+              <span
+                id="resumen-mesas"
+                style="
+                  font-size: 13px;
+                  color: rgba(255, 255, 255, 0.4);
+                  margin-left: auto;
+                "
+              ></span>
+            </div>
+            <div class="mesas-grid" id="mesas-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 — ÓRDENES -->
+      <section class="tab-content" id="tab-ordenes">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2>Órdenes por Cliente</h2>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+              "
+            >
+              <button class="btn-correo" onclick="enviarCorreo()">
+                ✉ Enviar por Correo
+              </button>
+              <span
+                id="contador-ordenes"
+                style="font-size: 13px; color: rgba(255, 255, 255, 0.4)"
+              ></span>
+            </div>
+          </div>
+
+          <div class="filtro-bar">
+            <label>Filtrar por cliente:</label>
+            <div class="filtro-select-wrap">
+              <select id="filtro-cliente" onchange="renderOrdenes()">
+                <option value="">— Todos los clientes —</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel-card-body" style="padding: 0; overflow-x: auto">
+            <table class="tabla-reservas" id="tabla-ordenes">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cliente</th>
+                  <th>Teléfono</th>
+                  <th>Fecha Orden</th>
+                  <th>Reservación</th>
+                  <th>Platillo</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-ordenes"></tbody>
+            </table>
+            <div class="empty-state" id="empty-ordenes" style="display: none">
+              <div style="font-size: 36px">🍽</div>
+              <p>No hay órdenes registradas aún.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ════════════════════════════════════════════════════════════════
+     MODALES
+     ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Modal Edición Reservación -->
+    <div class="modal-overlay" id="modal-edicion">
+      <div class="modal-box">
+        <h3>Editar Reservación</h3>
+        <input type="hidden" id="edit-id" />
+
+        <div class="modal-campo">
+          <label>📅 Fecha</label>
+          <input type="date" id="edit-fecha" />
+        </div>
+        <div class="modal-campo">
+          <label>🕐 Hora</label>
+          <div class="modal-select-wrapper">
+            <select id="edit-hora">
+              <option value="">Selecciona una hora</option>
+              <option value="11:00 a.m.">11:00 a.m.</option>
+              <option value="12:00 p.m.">12:00 p.m.</option>
+              <option value="1:00 p.m.">1:00 p.m.</option>
+              <option value="2:00 p.m.">2:00 p.m.</option>
+              <option value="3:00 p.m.">3:00 p.m.</option>
+              <option value="4:00 p.m.">4:00 p.m.</option>
+              <option value="5:00 p.m.">5:00 p.m.</option>
+              <option value="6:00 p.m.">6:00 p.m.</option>
+              <option value="7:00 p.m.">7:00 p.m.</option>
+              <option value="8:00 p.m.">8:00 p.m.</option>
+              <option value="9:00 p.m.">9:00 p.m.</option>
+              <option value="10:00 p.m.">10:00 p.m.</option>
+            </select>
+            <span class="modal-select-arrow">▾</span>
+          </div>
+        </div>
+        <div class="modal-campo">
+          <label>👥 Personas</label>
+          <div class="modal-select-wrapper">
+            <select id="edit-personas">
+              <option value="">Selecciona cantidad</option>
+              <option value="1">1 persona</option>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5">5 personas</option>
+              <option value="6">6 personas</option>
+              <option value="7">7 personas</option>
+              <option value="8">8 personas</option>
+              <option value="9">9 personas</option>
+              <option value="10">10 personas</option>
+              <option value="11">11 personas</option>
+              <option value="12">12 personas</option>
+              <option value="13">13 personas</option>
+              <option value="14">14 personas</option>
+              <option value="15">15 personas</option>
+              <option value="16">16 personas</option>
+              <option value="17">17 personas</option>
+              <option value="18">18 personas</option>
+              <option value="19">19 personas</option>
+              <option value="20">20 personas</option>
+            </select>
+            <span class="modal-select-arrow">▾</span>
+          </div>
+        </div>
+        <div class="modal-campo">
+          <label>Estado</label>
+          <div class="modal-select-wrapper">
+            <select id="edit-estado">
+              <option value="pendiente">Pendiente</option>
+              <option value="confirmada">Confirmada</option>
+              <option value="rechazada">Rechazada</option>
+            </select>
+            <span class="modal-select-arrow">▾</span>
+          </div>
+        </div>
+        <div class="modal-btns">
+          <button class="btn-modal-cancel" onclick="cerrarModal()">
+            Cancelar
+          </button>
+          <button class="btn-modal-ok" onclick="guardarEdicion()">
+            Guardar
+          </button>
         </div>
       </div>
     </div>
-    <div class="panel-card-body" style="padding:0;">
-      <table class="tabla-reservas" id="tabla-ordenes">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Cliente</th>
-            <th>Teléfono</th>
-            <th>Fecha Orden</th>
-            <th>Reservación</th>
-            <th>Platillo</th>
-            <th>Categoría</th>
-            <th>Precio</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-ordenes"></tbody>
-      </table>
-      <div class="empty-state" id="empty-ordenes" style="display:none;">
-        <div style="font-size:36px;">🍽</div>
-        <p>No hay órdenes registradas aún.</p>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- MODAL EDICIÓN RESERVACIÓN -->
-<div class="modal-overlay" id="modal-edicion">
-  <div class="modal-box">
-    <h3>Editar Reservación</h3>
-    <input type="hidden" id="edit-id">
-
-    <div class="modal-campo">
-      <label>📅 Fecha</label>
-      <input type="date" id="edit-fecha">
-    </div>
-    <div class="modal-campo">
-      <label>🕐 Hora</label>
-      <div class="modal-select-wrapper">
-        <select id="edit-hora">
-          <option value="">Selecciona una hora</option>
-          <option value="11:00 a.m.">11:00 a.m.</option>
-          <option value="12:00 p.m.">12:00 p.m.</option>
-          <option value="1:00 p.m.">1:00 p.m.</option>
-          <option value="2:00 p.m.">2:00 p.m.</option>
-          <option value="3:00 p.m.">3:00 p.m.</option>
-          <option value="4:00 p.m.">4:00 p.m.</option>
-          <option value="5:00 p.m.">5:00 p.m.</option>
-          <option value="6:00 p.m.">6:00 p.m.</option>
-          <option value="7:00 p.m.">7:00 p.m.</option>
-          <option value="8:00 p.m.">8:00 p.m.</option>
-          <option value="9:00 p.m.">9:00 p.m.</option>
-          <option value="10:00 p.m.">10:00 p.m.</option>
-        </select>
-        <span class="modal-select-arrow">▾</span>
-      </div>
-    </div>
-    <div class="modal-campo">
-      <label>👥 Personas</label>
-      <div class="modal-select-wrapper">
-        <select id="edit-personas">
-          <option value="">Selecciona cantidad</option>
-          <option value="1">1 persona</option>
-          <option value="2">2 personas</option>
-          <option value="3">3 personas</option>
-          <option value="4">4 personas</option>
-          <option value="5">5 personas</option>
-          <option value="6">6 personas</option>
-          <option value="7">7 personas</option>
-          <option value="8">8 personas</option>
-          <option value="9">9 personas</option>
-          <option value="10">10 personas</option>
-          <option value="11">11 personas</option>
-          <option value="12">12 personas</option>
-          <option value="13">13 personas</option>
-          <option value="14">14 personas</option>
-          <option value="15">15 personas</option>
-          <option value="16">16 personas</option>
-          <option value="17">17 personas</option>
-          <option value="18">18 personas</option>
-          <option value="19">19 personas</option>
-          <option value="20">20 personas</option>
-        </select>
-        <span class="modal-select-arrow">▾</span>
-      </div>
-    </div>
-    <div class="modal-campo">
-      <label>Estado</label>
-      <div class="modal-select-wrapper">
-        <select id="edit-estado">
-          <option value="pendiente">Pendiente</option>
-          <option value="confirmada">Confirmada</option>
-          <option value="rechazada">Rechazada</option>
-        </select>
-        <span class="modal-select-arrow">▾</span>
-      </div>
-    </div>
-    <div class="modal-btns">
-      <button class="btn-modal-cancel" onclick="cerrarModal()">Cancelar</button>
-      <button class="btn-modal-ok" onclick="guardarEdicion()">Guardar</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL ASIGNAR MESA -->
-<div class="modal-overlay" id="modal-mesa">
-  <div class="modal-box">
-    <h3>Asignar Mesa</h3>
-    <input type="hidden" id="asignar-res-id">
-    <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:20px; letter-spacing:0.5px;">Selecciona una mesa libre para esta reservación</p>
-    <div class="mesas-grid-mini" id="mesas-grid-mini"></div>
-    <div class="modal-btns" style="margin-top:24px;">
-      <button class="btn-modal-cancel" onclick="cerrarModalMesa()">Cancelar</button>
-    </div>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<script>
-// ════════════════════════════════════════
-// UTILIDADES
-// ════════════════════════════════════════
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
-}
-
-function cambiarTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  event.target.classList.add('active');
-}
-
-// ════════════════════════════════════════
-// RESERVACIONES
-// ════════════════════════════════════════
-function getReservaciones() {
-  return JSON.parse(localStorage.getItem('reservaciones') || '[]');
-}
-
-function setReservaciones(arr) {
-  localStorage.setItem('reservaciones', JSON.stringify(arr));
-}
-
-function renderReservaciones() {
-  const lista = getReservaciones();
-  const tbody = document.getElementById('tbody-reservas');
-  const empty = document.getElementById('empty-reservas');
-  const contador = document.getElementById('contador-res');
-
-  contador.textContent = `${lista.length} reservación${lista.length !== 1 ? 'es' : ''}`;
-
-  if (lista.length === 0) {
-    tbody.innerHTML = '';
-    empty.style.display = 'block';
-    document.querySelector('.tabla-reservas').style.display = 'none';
-    return;
-  }
-
-  empty.style.display = 'none';
-  document.querySelector('.tabla-reservas').style.display = 'table';
-
-  tbody.innerHTML = lista.map((r, i) => `
-    <tr>
-      <td style="color:rgba(255,255,255,0.35); font-size:12px;">#${i + 1}</td>
-      <td>${r.nombre || r.usuario || '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'}</td>
-      <td>${r.telefono || '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'}</td>
-      <td>${r.fecha}</td>
-      <td>${r.hora}</td>
-      <td>${r.personas} ${r.personas == 1 ? 'persona' : 'personas'}</td>
-      <td>${r.mesa ? `<span class="badge-mesa">Mesa ${r.mesa}</span>` : '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'}</td>
-      <td><span class="badge badge-${r.estado}">${r.estado}</span></td>
-      <td>
-        <div class="acciones">
-          ${r.estado !== 'confirmada' ? `<button class="btn-accion btn-confirmar-res" onclick="cambiarEstado(${r.id}, 'confirmada')">✓ Confirmar</button>` : ''}
-          ${r.estado !== 'rechazada'  ? `<button class="btn-accion btn-rechazar-res"  onclick="cambiarEstado(${r.id}, 'rechazada')">✕ Rechazar</button>` : ''}
-          <button class="btn-accion btn-editar-res"   onclick="abrirEdicion(${r.id})">✎ Editar</button>
-          <button class="btn-accion btn-asignar-mesa" onclick="abrirModalMesa(${r.id})">🪑 ${r.mesa ? 'Cambiar Mesa' : 'Asignar Mesa'}</button>
-          <button class="btn-accion btn-eliminar-res" onclick="eliminarReserva(${r.id})">🗑 Eliminar</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function cambiarEstado(id, nuevoEstado) {
-  const lista = getReservaciones();
-  const idx = lista.findIndex(r => r.id === id);
-  if (idx === -1) return;
-  lista[idx].estado = nuevoEstado;
-  setReservaciones(lista);
-  renderReservaciones();
-  toast(`Reservación ${nuevoEstado === 'confirmada' ? 'confirmada ✓' : 'rechazada ✕'}`);
-}
-
-function eliminarReserva(id) {
-  if (!confirm('¿Eliminar esta reservación?')) return;
-  let lista = getReservaciones();
-  lista = lista.filter(r => r.id !== id);
-  setReservaciones(lista);
-  renderReservaciones();
-  toast('Reservación eliminada');
-}
-
-function abrirEdicion(id) {
-  const lista = getReservaciones();
-  const r = lista.find(r => r.id === id);
-  if (!r) return;
-  document.getElementById('edit-id').value = r.id;
-
-  // Convertir fecha legible (ej "5 de mayo de 2026") a formato YYYY-MM-DD para el input date
-  const mesesMap = {
-    'enero':'01','febrero':'02','marzo':'03','abril':'04','mayo':'05','junio':'06',
-    'julio':'07','agosto':'08','septiembre':'09','octubre':'10','noviembre':'11','diciembre':'12'
-  };
-  let fechaISO = '';
-  const matchFecha = r.fecha.match(/^(\d+) de (\w+) de (\d{4})$/);
-  if (matchFecha) {
-    const dia  = matchFecha[1].padStart(2, '0');
-    const mes  = mesesMap[matchFecha[2]] || '01';
-    const anio = matchFecha[3];
-    fechaISO = `${anio}-${mes}-${dia}`;
-  }
-  const hoy = new Date().toISOString().split('T')[0];
-  document.getElementById('edit-fecha').min = hoy;
-  document.getElementById('edit-fecha').value = fechaISO;
-
-  // Seleccionar la hora correspondiente en el select
-  const selectHora = document.getElementById('edit-hora');
-  selectHora.value = r.hora;
-  if (!selectHora.value) selectHora.selectedIndex = 0;
-
-  // Seleccionar personas
-  document.getElementById('edit-personas').value = String(r.personas);
-
-  document.getElementById('edit-estado').value = r.estado;
-  document.getElementById('modal-edicion').classList.add('visible');
-}
-
-function cerrarModal() {
-  document.getElementById('modal-edicion').classList.remove('visible');
-}
-
-function guardarEdicion() {
-  const id = Number(document.getElementById('edit-id').value);
-  const lista = getReservaciones();
-  const idx = lista.findIndex(r => r.id === id);
-  if (idx === -1) return;
-
-  // Convertir YYYY-MM-DD a fecha legible
-  const fechaVal = document.getElementById('edit-fecha').value;
-  if (fechaVal) {
-    const [anio, mes, dia] = fechaVal.split('-');
-    const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-    lista[idx].fecha = `${parseInt(dia)} de ${meses[parseInt(mes)-1]} de ${anio}`;
-  }
-
-  const horaVal = document.getElementById('edit-hora').value;
-  if (horaVal) lista[idx].hora = horaVal;
-
-  const persVal = document.getElementById('edit-personas').value;
-  if (persVal) lista[idx].personas = persVal;
-
-  lista[idx].estado = document.getElementById('edit-estado').value;
-  setReservaciones(lista);
-  cerrarModal();
-  renderReservaciones();
-  toast('Reservación actualizada ✓');
-}
-
-// Cerrar modal al hacer clic fuera
-document.getElementById('modal-edicion').addEventListener('click', function(e) {
-  if (e.target === this) cerrarModal();
-});
-
-document.getElementById('modal-mesa').addEventListener('click', function(e) {
-  if (e.target === this) cerrarModalMesa();
-});
-
-// ════════════════════════════════════════
-// ASIGNAR MESA
-// ════════════════════════════════════════
-function abrirModalMesa(resId) {
-  document.getElementById('asignar-res-id').value = resId;
-  renderMesasMini();
-  document.getElementById('modal-mesa').classList.add('visible');
-}
-
-function cerrarModalMesa() {
-  document.getElementById('modal-mesa').classList.remove('visible');
-}
-
-function renderMesasMini() {
-  const mesas = getMesas();
-  const grid = document.getElementById('mesas-grid-mini');
-  const resId = Number(document.getElementById('asignar-res-id').value);
-  const lista = getReservaciones();
-  const resActual = lista.find(r => r.id === resId);
-  const mesaActual = resActual ? resActual.mesa : null;
-
-  grid.innerHTML = mesas.map(m => {
-    const esActual = m.num === mesaActual;
-    const esLibre  = m.estado === 'libre' || esActual;
-    const claseExtra = esActual ? 'actual' : m.estado;
-    return `
-      <div class="mesa-mini ${claseExtra}" onclick="${esLibre ? `asignarMesa(${m.num})` : ''}"
-           title="${esLibre ? (esActual ? 'Mesa asignada actualmente' : 'Asignar esta mesa') : 'Mesa no disponible'}">
-        <div class="mesa-mini-num">${m.num}</div>
-        <div style="font-size:9px;">${esActual ? 'actual' : m.estado}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function asignarMesa(numMesa) {
-  const resId = Number(document.getElementById('asignar-res-id').value);
-  const lista = getReservaciones();
-  const idx = lista.findIndex(r => r.id === resId);
-  if (idx === -1) return;
-
-  // Liberar mesa anterior si tenía una
-  const mesaAnterior = lista[idx].mesa;
-  if (mesaAnterior) {
-    const mesas = getMesas();
-    const mAnterior = mesas.find(m => m.num === mesaAnterior);
-    if (mAnterior) { mAnterior.estado = 'libre'; setMesas(mesas); }
-  }
-
-  // Asignar nueva mesa
-  lista[idx].mesa = numMesa;
-  setReservaciones(lista);
-
-  // Marcar la mesa como reservada
-  const mesas = getMesas();
-  const mesa = mesas.find(m => m.num === numMesa);
-  if (mesa) { mesa.estado = 'reservada'; setMesas(mesas); }
-
-  cerrarModalMesa();
-  renderReservaciones();
-  renderMesas();
-  toast(`Mesa ${numMesa} asignada a la reservación ✓`);
-}
-
-// ════════════════════════════════════════
-// MENÚ (CARDS)
-// ════════════════════════════════════════
-const FB = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80';
-
-const menuDefaults = {
-  entradas: [
-    {nombre:'Salada Tropical con Manga',  precio:285, desc:'Mezcla fresca de hojas verdes, mango dulce y aderezo cítrico.',         img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'},
-    {nombre:'Carpaccio de Carne',          precio:320, desc:'Láminas finas de res con aceite de oliva, limón y queso.',             img:'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=600&q=80'},
-    {nombre:'Camarão na Moranga',          precio:380, desc:'Cremoso guiso de camarones servido dentro de una calabaza.',           img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=600&q=80'}
-  ],
-  platillos: [
-    {nombre:'Filé Mignon ao Molho Madeira',precio:520, desc:'Filete con salsa madera, corte suave acompañado de salsa intensa.',    img:'https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80'},
-    {nombre:'Peixe Grelhado',              precio:460, desc:'Pescado a la parrilla, filete fresco con toque de limón y hierbas.',   img:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80'},
-    {nombre:'Picanha com Alho',            precio:495, desc:'Picaña con ajo, versión clásica con sabor intenso y jugoso.',          img:'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?w=600&q=80'}
-  ],
-  postres: [
-    {nombre:'Romeu e Julieta',             precio:260, desc:'Queso con ate de guayaba, combinación dulce-salada tradicional.',      img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80'},
-    {nombre:'Mousse de Maracujá',          precio:275, desc:'Postre ligero, fresco y ligeramente ácido.',                          img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80'},
-    {nombre:'Doce de Leite Cremoso',       precio:290, desc:'Dulce de leche cremoso, suave y tradicional.',                        img:'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80'},
-    {nombre:'Sorvete de Coco',             precio:260, desc:'Helado de coco, refrescante y tropical.',                             img:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80'},
-    {nombre:'Bolo de Coco Molhado',        precio:300, desc:'Pastel de coco húmedo, bizcocho suave bañado en leche de coco.',      img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80'},
-    {nombre:'Manjar Branco com Calda de Ameixa',precio:310,desc:'Flan blanco con salsa de ciruela, cremoso y elegante.',           img:'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80'}
-  ],
-  bebidas: [
-    {nombre:'Chá Gelado de Limão',         precio:255, desc:'Té frío de limón, refrescante y ligero.',                             img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80'},
-    {nombre:'Suco de Goiaba',              precio:265, desc:'Jugo de guayaba, dulce y natural.',                                   img:'https://images.unsplash.com/photo-1622597467836-f3e4c55e9e1c?w=600&q=80'},
-    {nombre:'Caipirinha de Morango',       precio:340, desc:'Caipirinha de fresa, variante frutal de la clásica.',                 img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
-    {nombre:'Cerveja Brasileira',          precio:280, desc:'Cerveza brasileña, ideal para carnes.',                               img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&q=80'},
-    {nombre:'Batida de Maracujá',          precio:330, desc:'Cóctel de maracuyá, cremoso y tropical.',                             img:'https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=600&q=80'},
-    {nombre:'Suco de Abacaxi com Hortelã', precio:270, desc:'Jugo de piña con menta, refrescante con toque herbal.',              img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=600&q=80'}
-  ]
-};
-
-function getMenu(cat) {
-  return JSON.parse(localStorage.getItem('menu_' + cat) || 'null') || menuDefaults[cat];
-}
-
-function setMenu(cat, arr) {
-  localStorage.setItem('menu_' + cat, JSON.stringify(arr));
-}
-
-function renderMenu(cat) {
-  const lista = getMenu(cat);
-  const grid  = document.getElementById('grid-' + cat);
-  const cnt   = document.getElementById('cnt-' + cat);
-  if (cnt) cnt.textContent = `${lista.length} elemento${lista.length !== 1 ? 's' : ''}`;
-
-  const cards = lista.map((item, i) => `
-    <div class="menu-item" id="mcard-${cat}-${i}">
-      <div class="menu-item-titulo">${item.nombre}</div>
-      <img class="menu-item-img"
-           src="${item.img || FB}" alt="${item.nombre}"
-           onerror="this.src='${FB}'">
-      <div class="menu-item-desc">${item.desc || ''}</div>
-      <div class="admin-card-footer">
-        <div class="menu-item-precio">$${item.precio}</div>
-        <div class="admin-card-btns">
-          <button class="btn-card-edit" onclick="editarCard('${cat}',${i})">✎ Editar</button>
-          <button class="btn-card-del"  onclick="eliminarCard('${cat}',${i})">🗑</button>
+    <!-- Modal Asignar Mesa -->
+    <div class="modal-overlay" id="modal-mesa">
+      <div class="modal-box">
+        <h3>Asignar Mesa</h3>
+        <input type="hidden" id="asignar-res-id" />
+        <p
+          style="
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+          "
+        >
+          Selecciona una mesa libre para esta reservación
+        </p>
+        <div class="mesas-grid-mini" id="mesas-grid-mini"></div>
+        <div class="modal-btns" style="margin-top: 24px">
+          <button class="btn-modal-cancel" onclick="cerrarModalMesa()">
+            Cancelar
+          </button>
         </div>
       </div>
     </div>
-  `).join('');
 
-  const placeholder = `
-    <div class="menu-item menu-item-add">
-      <div class="add-img-zone">📷</div>
-      <input  class="add-input add-titulo"  id="add-${cat}-nombre"  placeholder="Nombre del platillo…">
-      <input  class="add-input add-img-url" id="add-${cat}-img"     placeholder="URL de imagen…">
-      <textarea class="add-input add-desc"  id="add-${cat}-desc"    placeholder="Descripción…"></textarea>
-      <div class="add-precio-wrap">
-        <input class="add-input add-precio" id="add-${cat}-precio" type="number" placeholder="Precio $" min="1">
-        <button class="btn-card-agregar" onclick="agregarCard('${cat}')">+ Agregar</button>
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+         FOOTER — pie principal con marca, horarios, contacto y nav
+         ════════════════════════════════════════════════════════════ -->
+    <footer class="footer-principal">
+      <div class="footer-grid">
+        <!-- COL 1 — MARCA -->
+        <div class="footer-col footer-col-brand">
+          <div class="footer-logo-txt">Brasa Imperial</div>
+          <p class="footer-tagline">
+            Cocina brasileña de alta experiencia.<br />
+            La tradición del fuego elevada al arte.
+          </p>
+          <div class="footer-estrellas">
+            ⭐⭐ <span>Guía Michelin 2026</span>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- COL 2 — HORARIOS -->
+        <div class="footer-col">
+          <h4 class="footer-col-titulo">⏰ Horarios</h4>
+          <ul class="footer-lista">
+            <li>
+              <span class="footer-dia">Lunes - Domingo</span
+              ><span class="footer-hora">11:00 - 22:00</span>
+            </li>
+          </ul>
+          <div class="footer-nota">🎉 ¡Reservaciones de hasta 20 personas!</div>
+        </div>
+
+        <!-- COL 3 — CONTACTO -->
+        <div class="footer-col">
+          <h4 class="footer-col-titulo">📞 Contacto</h4>
+          <ul class="footer-lista footer-lista-contact">
+            <li>
+              <span class="contact-icon">📍</span>
+              <span
+                >Av. Presidente Masaryk 123,<br />Polanco, Ciudad de México,
+                CDMX</span
+              >
+            </li>
+            <li>
+              <span class="contact-icon">📞</span>
+              <a href="tel:+525635813390">+52 56 3581 3390</a>
+            </li>
+            <li>
+              <span class="contact-icon">✉</span>
+              <a href="mailto:contacto@brasaimperial.com"
+                >contacto@brasaimperial.com</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- COL 4 — NAVEGACIÓN -->
+        <div class="footer-col">
+          <h4 class="footer-col-titulo">🧭 Navega</h4>
+          <ul class="footer-nav-lista">
+            <li><a href="index.html#inicio">Inicio</a></li>
+            <li><a href="index.html#historia">Nuestra Historia</a></li>
+            <li><a href="index.html#menuComida">Menú</a></li>
+            <li><a href="reservaciones.html">Reservar Mesa</a></li>
+          </ul>
+          <div class="footer-divider-v"></div>
+          <a href="reservaciones.html" class="footer-cta">Reservar ahora →</a>
+        </div>
       </div>
-    </div>
-  `;
 
-  grid.innerHTML = cards + placeholder;
-}
-
-function agregarCard(cat) {
-  const nombre = document.getElementById(`add-${cat}-nombre`).value.trim();
-  const img    = document.getElementById(`add-${cat}-img`).value.trim();
-  const desc   = document.getElementById(`add-${cat}-desc`).value.trim();
-  const precio = parseInt(document.getElementById(`add-${cat}-precio`).value);
-  if (!nombre || !precio || precio < 1) { toast('Completa al menos el nombre y el precio'); return; }
-  const lista = getMenu(cat);
-  lista.push({ nombre, precio, desc, img: img || FB });
-  setMenu(cat, lista);
-  renderMenu(cat);
-  toast(`"${nombre}" agregado ✓`);
-}
-
-function editarCard(cat, idx) {
-  const item = getMenu(cat)[idx];
-  const card = document.getElementById(`mcard-${cat}-${idx}`);
-  card.classList.add('edit-mode');
-  card.innerHTML = `
-    <div style="padding:14px 18px 10px;">
-      <input    class="card-edit-input"            id="edit-${cat}-${idx}-nombre"  value="${item.nombre.replace(/"/g,'&quot;')}" placeholder="Nombre">
-      <input    class="card-edit-input"            id="edit-${cat}-${idx}-img"     value="${(item.img||'').replace(/"/g,'&quot;')}" placeholder="URL imagen">
-      <textarea class="card-edit-input card-edit-area" id="edit-${cat}-${idx}-desc" placeholder="Descripción">${item.desc||''}</textarea>
-    </div>
-    <div class="admin-card-footer">
-      <input class="card-edit-input" id="edit-${cat}-${idx}-precio"
-             type="number" value="${item.precio}" placeholder="Precio $"
-             style="width:90px;margin:0;">
-      <div class="admin-card-btns">
-        <button class="btn-card-save"   onclick="guardarCard('${cat}',${idx})">💾 Guardar</button>
-        <button class="btn-card-cancel" onclick="renderMenu('${cat}')">✕ Cancelar</button>
+      <div class="footer-bottom">
+        <span>© 2026 Brasa Imperial · Todos los derechos reservados</span>
       </div>
-    </div>
-  `;
-}
+    </footer>
 
-function guardarCard(cat, idx) {
-  const nombre = document.getElementById(`edit-${cat}-${idx}-nombre`).value.trim();
-  const img    = document.getElementById(`edit-${cat}-${idx}-img`).value.trim();
-  const desc   = document.getElementById(`edit-${cat}-${idx}-desc`).value.trim();
-  const precio = parseInt(document.getElementById(`edit-${cat}-${idx}-precio`).value);
-  if (!nombre || !precio || precio < 1) { toast('Completa nombre y precio válidos'); return; }
-  const lista = getMenu(cat);
-  lista[idx] = { nombre, precio, desc, img: img || FB };
-  setMenu(cat, lista);
-  renderMenu(cat);
-  toast(`"${nombre}" actualizado ✓`);
-}
-
-function eliminarCard(cat, idx) {
-  const lista  = getMenu(cat);
-  const nombre = lista[idx].nombre;
-  if (!confirm(`¿Eliminar "${nombre}"?`)) return;
-  lista.splice(idx, 1);
-  setMenu(cat, lista);
-  renderMenu(cat);
-  toast(`"${nombre}" eliminado`);
-}
-
-// ════════════════════════════════════════
-// MESAS
-// ════════════════════════════════════════
-const TOTAL_MESAS = 20;
-const estadosCiclo = ['libre', 'ocupada', 'reservada'];
-const iconosMesa = { libre: '🪑', ocupada: '🍽', reservada: '📋' };
-
-function getMesas() {
-  const guardadas = localStorage.getItem('mesas');
-  if (guardadas) return JSON.parse(guardadas);
-  const arr = [];
-  for (let i = 1; i <= TOTAL_MESAS; i++) {
-    arr.push({ num: i, estado: 'libre' });
-  }
-  return arr;
-}
-
-function setMesas(arr) {
-  localStorage.setItem('mesas', JSON.stringify(arr));
-}
-
-function renderMesas() {
-  const mesas = getMesas();
-  const lista = getReservaciones();
-  const grid = document.getElementById('mesas-grid');
-  const libres    = mesas.filter(m => m.estado === 'libre').length;
-  const ocupadas  = mesas.filter(m => m.estado === 'ocupada').length;
-  const reservadas= mesas.filter(m => m.estado === 'reservada').length;
-
-  document.getElementById('resumen-mesas').textContent =
-    `${libres} libres · ${ocupadas} ocupadas · ${reservadas} reservadas`;
-
-  grid.innerHTML = mesas.map(m => {
-    // Buscar si hay una reservación asignada a esta mesa
-    const resAsignada = lista.find(r => r.mesa === m.num);
-    const infoExtra = resAsignada
-      ? `<div style="font-size:9px;text-align:center;line-height:1.3;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${resAsignada.fecha.split(' de ').slice(0,2).join(' de ')}</div>`
-      : '';
-    return `
-      <div class="mesa-card ${m.estado}" onclick="ciclarMesa(${m.num})" title="Clic para cambiar estado${resAsignada ? ' · Reservación: ' + resAsignada.fecha : ''}">
-        <div class="mesa-icono">${iconosMesa[m.estado]}</div>
-        <div class="mesa-num">${m.num}</div>
-        <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;">${m.estado}</div>
-        ${infoExtra}
-      </div>
-    `;
-  }).join('');
-}
-
-function ciclarMesa(num) {
-  const mesas = getMesas();
-  const mesa = mesas.find(m => m.num === num);
-  if (!mesa) return;
-  const idx = estadosCiclo.indexOf(mesa.estado);
-  mesa.estado = estadosCiclo[(idx + 1) % estadosCiclo.length];
-  setMesas(mesas);
-  renderMesas();
-  toast(`Mesa ${num} → ${mesa.estado}`);
-}
-
-// ════════════════════════════════════════
-// ÓRDENES POR CLIENTE
-// ════════════════════════════════════════
-function getOrdenes() {
-  return JSON.parse(localStorage.getItem('ordenes_historial') || '[]');
-}
-
-function poblarFiltroClientes() {
-  const lista   = getOrdenes();
-  const select  = document.getElementById('filtro-cliente');
-  const actual  = select.value;
-  const clientes = [...new Set(lista.map(o => o.usuario).filter(Boolean))].sort();
-  select.innerHTML = '<option value="">— Todos los clientes —</option>';
-  clientes.forEach(c => {
-    const op = document.createElement('option');
-    op.value = c;
-    op.textContent = c;
-    if (c === actual) op.selected = true;
-    select.appendChild(op);
-  });
-}
-
-function renderOrdenes() {
-  const todos    = getOrdenes();
-  const filtro   = document.getElementById('filtro-cliente')?.value || '';
-  const lista    = filtro ? todos.filter(o => o.usuario === filtro) : todos;
-  const tbody    = document.getElementById('tbody-ordenes');
-  const empty    = document.getElementById('empty-ordenes');
-  const tabla    = document.getElementById('tabla-ordenes');
-  const contador = document.getElementById('contador-ordenes');
-
-  poblarFiltroClientes();
-
-  const totalOrdenes = lista.length;
-  const totalImporte = lista.reduce((s, o) => s + (o.total || 0), 0);
-  contador.textContent = filtro
-    ? `${totalOrdenes} orden${totalOrdenes !== 1 ? 'es' : ''} · $${totalImporte} total`
-    : `${todos.length} orden${todos.length !== 1 ? 'es' : ''}`;
-
-  if (lista.length === 0) {
-    tbody.innerHTML = '';
-    empty.style.display = 'block';
-    tabla.style.display = 'none';
-    return;
-  }
-
-  empty.style.display = 'none';
-  tabla.style.display = 'table';
-
-  let filas = '';
-  lista.forEach((orden, oi) => {
-    orden.items.forEach((item, ii) => {
-      filas += `<tr>
-        ${ii === 0
-          ? `<td rowspan="${orden.items.length}" style="color:rgba(255,255,255,0.35);font-size:12px;vertical-align:top;padding-top:16px;">#${oi + 1}</td>
-             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-weight:600;">${orden.usuario || '—'}</td>
-             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;color:rgba(255,255,255,0.55);">${orden.telefono || '—'}</td>
-             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.5);">${orden.fecha}</td>
-             <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.45);">${orden.reservaInfo || '—'}</td>`
-          : ''}
-        <td>${item.nombre}</td>
-        <td><span class="badge" style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.25);color:rgba(212,175,55,0.8);text-transform:none;letter-spacing:0;">${item.categoria}</span></td>
-        <td style="color:var(--gold);font-weight:600;">$${item.precio}</td>
-      </tr>`;
-    });
-    filas += `
-      <tr style="background:rgba(212,175,55,0.04);">
-        <td colspan="8" style="text-align:right;padding:10px 16px;border-bottom:2px solid rgba(212,175,55,0.12);">
-          <span style="font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;">Total orden:</span>
-          <span style="color:var(--gold);font-size:17px;font-weight:700;margin-left:10px;font-family:'Playfair Display',serif;">$${orden.total}</span>
-        </td>
-      </tr>
-      <tr><td colspan="8" style="height:6px;"></td></tr>`;
-  });
-
-  tbody.innerHTML = filas;
-}
-
-function enviarCorreo() {
-  const filtro = document.getElementById('filtro-cliente')?.value || '';
-  const todos  = getOrdenes();
-  const lista  = filtro ? todos.filter(o => o.usuario === filtro) : todos;
-
-  if (lista.length === 0) { toast('No hay órdenes para enviar'); return; }
-
-  const asunto = filtro
-    ? `Resumen de órdenes – ${filtro} – Brasa Imperial`
-    : `Resumen de todas las órdenes – Brasa Imperial`;
-
-  let cuerpo = filtro
-    ? `Resumen de órdenes de ${filtro}\n\n`
-    : `Resumen de todas las órdenes\n\n`;
-
-  lista.forEach((o, i) => {
-    cuerpo += `Orden #${i + 1} — ${o.fecha}\n`;
-    cuerpo += `Cliente: ${o.usuario || '—'}  |  Tel: ${o.telefono || '—'}\n`;
-    cuerpo += `Reservación: ${o.reservaInfo || 'Sin reservación'}\n`;
-    o.items.forEach(it => { cuerpo += `  · ${it.nombre} ($${it.precio})\n`; });
-    cuerpo += `Total: $${o.total}\n\n`;
-  });
-
-  const totalGlobal = lista.reduce((s, o) => s + (o.total || 0), 0);
-  cuerpo += `─────────────────────\nTotal general: $${totalGlobal}`;
-
-  window.location.href = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-}
-
-// ════════════════════════════════════════
-// INIT
-// ════════════════════════════════════════
-renderReservaciones();
-renderMenu('entradas');
-renderMenu('platillos');
-renderMenu('postres');
-renderMenu('bebidas');
-renderMesas();
-renderOrdenes();
-</script>
-
-</body>
+    <!-- Módulos JS -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/menu-data.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+      window._emailjsReady = false;
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+      onload="
+        emailjs.init({ publicKey: 'SU4mbt8ZVDPVYFWyC' });
+        window._emailjsReady = true;
+      "
+      defer
+    ></script>
+  </body>
 </html>
