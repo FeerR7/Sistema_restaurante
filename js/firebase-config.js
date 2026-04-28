@@ -41,6 +41,10 @@
   let firebaseReady = false;
   let firebaseModules = null;
 
+  // Promesa pública: otros scripts hacen `await BrasaDB.ready` antes de leer datos.
+  let _resolveReady;
+  const _readyPromise = new Promise((res) => { _resolveReady = res; });
+
   /**
    * Carga dinámica de los módulos de Firebase desde el CDN.
    * Se ejecuta solo si USE_FIREBASE === true.
@@ -50,6 +54,7 @@
       console.info(
         "[BrasaDB] Modo local (localStorage). Activa USE_FIREBASE en firebase-config.js para usar Firebase real.",
       );
+      _resolveReady(false);
       return false;
     }
     try {
@@ -64,6 +69,7 @@
       firebaseModules = { ...fsMod, ...authMod };
       firebaseReady = true;
       console.info("[BrasaDB] Firebase conectado ✓");
+      _resolveReady(true);
       return true;
     } catch (err) {
       console.warn(
@@ -71,6 +77,7 @@
         err.message,
       );
       firebaseReady = false;
+      _resolveReady(false);
       return false;
     }
   }
@@ -171,6 +178,7 @@
   // ─── EXPORT GLOBAL ──────────────────────────────────────────────
   window.BrasaDB = {
     init: initFirebase,
+    ready: _readyPromise,   // ← await BrasaDB.ready antes de leer datos
     getAll,
     setAll,
     add,

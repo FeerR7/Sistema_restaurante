@@ -63,7 +63,6 @@
     return `${parseInt(d)} de ${MESES[parseInt(m) - 1]} de ${a}`;
   }
 
-  // ─── SESIÓN ──────────────────────────────────────────────────────
   function activarSesion(perfil) {
     usuarioActual = perfil.nombre;
     const panel = $("reserva-panel");
@@ -90,6 +89,10 @@
       $("res-nombre").value = perfil.nombre;
     if (perfil.email && $("res-email") && !$("res-email").value)
       $("res-email").value = perfil.email;
+
+    // Mostrar selector de mesa
+    const campoMesa = $("campo-mesa");
+    if (campoMesa) campoMesa.style.display = "block";
 
     setTimeout(
       () => panel.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -210,6 +213,8 @@
       return;
     }
 
+    const mesaElegida = window._mesaResSeleccionada || null;
+
     const nueva = {
       id: Date.now(),
       usuario: usuarioActual || nombre,
@@ -219,11 +224,23 @@
       fecha: fechaTxt,
       hora: HORAS_MAP[horaEntrada] || horaEntrada,
       personas,
+      mesa: mesaElegida || null,
       estado: "pendiente",
     };
 
     try {
       await window.BrasaDB.add("reservaciones", nueva);
+
+      // Marcar mesa como reservada en BD si el usuario eligió una
+      if (mesaElegida) {
+        const mesas = await window.BrasaDB.getAll("mesas");
+        const m = mesas.find((x) => x.num === mesaElegida);
+        if (m) {
+          m.estado = "reservada";
+          await window.BrasaDB.setAll("mesas", mesas);
+        }
+      }
+
       const msg = $("success-msg");
       msg.style.display = "block";
       msg.innerHTML = `
@@ -231,14 +248,76 @@
         👤 ${nombre} · 📞 ${telefono} · ✉ ${email}<br>
         📅 ${fechaTxt}<br>
         🕐 Entrada: ${nueva.hora}<br>
-        👥 ${personas} ${personas === "1" ? "persona" : "personas"}<br><br>
-        Te esperamos en <strong>Brasa Imperial</strong>.`;
+        👥 ${personas} ${personas === "1" ? "persona" : "personas"}<br>
+        ${mesaElegida ? `🪑 Mesa <strong>${mesaElegida}</strong><br>` : ""}
+        <br>Te esperamos en <strong>Brasa Imperial</strong>.`;
+
+      // Limpiar todos los campos del formulario
+      if ($("res-nombre")) $("res-nombre").value = "";
+      if ($("res-email")) $("res-email").value = "";
+      if ($("res-telefono")) $("res-telefono").value = "";
+      $("res-fecha").value = "";
+      $("res-hora").value = "";
+      $("res-personas").value = "";
+      window._mesaResSeleccionada = null;
+      if ($("mesa-seleccionada-txt")) $("mesa-seleccionada-txt").textContent = "Ninguna";
+      // Limpiar aviso de día y ocultar mensaje tras 6 segundos
+      setTimeout(() => {
+        msg.style.display = "none";
+        const aviso = $("dia-aviso");
+        if (aviso) { aviso.className = "dia-aviso"; aviso.textContent = ""; }
+      }, 6000);
+
       evaluarDia();
     } catch (e) {
       alert("Error al guardar la reservación: " + (e.message || e));
     }
   }
   window.confirmarReserva = confirmarReserva;
+
+  // ─── MODAL SELECCIÓN DE MESA (USUARIO) ──────────────────────────
+  async function abrirModalMesaRes() {
+    await renderMesasMiniRes();
+    $("modal-mesa-res").classList.add("visible");
+  }
+  window.abrirModalMesaRes = abrirModalMesaRes;
+
+  function cerrarModalMesaRes() {
+    $("modal-mesa-res").classList.remove("visible");
+  }
+  window.cerrarModalMesaRes = cerrarModalMesaRes;
+
+  async function renderMesasMiniRes() {
+    const raw = await window.BrasaDB.getAll("mesas");
+    const lista = (raw && raw.length > 0)
+      ? raw
+      : Array.from({ length: 20 }, (_, i) => ({ id: i + 1, num: i + 1, estado: "libre" }));
+    lista.sort((a, b) => a.num - b.num);
+
+    const grid = $("mesas-grid-mini-res");
+    const actual = window._mesaResSeleccionada;
+
+    grid.innerHTML = lista.map((m) => {
+      const esActual = m.num === actual;
+      const esLibre = m.estado === "libre" || esActual;
+      const cls = esActual ? "actual" : m.estado;
+      return `
+        <div class="mesa-mini ${cls}"
+             onclick="${esLibre ? `seleccionarMesaRes(${m.num})` : ""}"
+             title="${esLibre ? (esActual ? "Mesa elegida" : "Elegir esta mesa") : "Mesa no disponible"}">
+          <div class="mesa-mini-num">${m.num}</div>
+          <div style="font-size:9px;">${esActual ? "elegida" : m.estado}</div>
+        </div>`;
+    }).join("");
+  }
+
+  function seleccionarMesaRes(numMesa) {
+    window._mesaResSeleccionada = numMesa;
+    const txt = $("mesa-seleccionada-txt");
+    if (txt) txt.textContent = `Mesa ${numMesa}`;
+    cerrarModalMesaRes();
+  }
+  window.seleccionarMesaRes = seleccionarMesaRes;
 
   // ─── NAVEGACIÓN ──────────────────────────────────────────────────
   window.irAPerfil = () => {
@@ -249,7 +328,11 @@
   };
 
   // ─── INIT ────────────────────────────────────────────────────────
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
+    // Esperar a que Firebase esté listo antes de cualquier operación de BD
+    if (window.BrasaDB && window.BrasaDB.ready) {
+      await window.BrasaDB.ready;
+    }
     const inputFecha = $("res-fecha");
     if (inputFecha) {
       const hoy = new Date().toISOString().split("T")[0];
@@ -260,4 +343,49 @@
       activarSesion(window.BrasaAuth.usuarioActual());
     }
   });
+
+  // ─── MODAL SELECCIÓN DE MESA (USUARIO) ──────────────────────────
+  async function abrirModalMesaRes() {
+    await renderMesasMiniRes();
+    $("modal-mesa-res").classList.add("visible");
+  }
+  window.abrirModalMesaRes = abrirModalMesaRes;
+
+  function cerrarModalMesaRes() {
+    $("modal-mesa-res").classList.remove("visible");
+  }
+  window.cerrarModalMesaRes = cerrarModalMesaRes;
+
+  async function renderMesasMiniRes() {
+    const mesas = await window.BrasaDB.getAll("mesas");
+    // Si no hay mesas inicializadas, crear 20 libres
+    const lista = (mesas && mesas.length > 0)
+      ? mesas
+      : Array.from({ length: 20 }, (_, i) => ({ id: i + 1, num: i + 1, estado: "libre" }));
+    lista.sort((a, b) => a.num - b.num);
+
+    const grid = $("mesas-grid-mini-res");
+    const actual = window._mesaResSeleccionada;
+
+    grid.innerHTML = lista.map((m) => {
+      const esActual = m.num === actual;
+      const esLibre = m.estado === "libre" || esActual;
+      const cls = esActual ? "actual" : m.estado;
+      return `
+        <div class="mesa-mini ${cls}"
+             onclick="${esLibre ? `seleccionarMesaRes(${m.num})` : ""}"
+             title="${esLibre ? (esActual ? "Mesa elegida" : "Elegir esta mesa") : "Mesa no disponible"}">
+          <div class="mesa-mini-num">${m.num}</div>
+          <div style="font-size:9px;">${esActual ? "elegida" : m.estado}</div>
+        </div>`;
+    }).join("");
+  }
+
+  function seleccionarMesaRes(numMesa) {
+    window._mesaResSeleccionada = numMesa;
+    const txt = $("mesa-seleccionada-txt");
+    if (txt) txt.textContent = `Mesa ${numMesa}`;
+    cerrarModalMesaRes();
+  }
+  window.seleccionarMesaRes = seleccionarMesaRes;
 })();

@@ -161,6 +161,11 @@
   async function getCategoria(cat) {
     if (!DEFAULTS[cat]) return [];
 
+    // Esperar a que Firebase termine de inicializarse (o falle) antes de decidir la ruta.
+    if (window.BrasaDB && window.BrasaDB.ready) {
+      await window.BrasaDB.ready;
+    }
+
     if (window.BrasaDB && window.BrasaDB.isFirebase()) {
       // ── RUTA FIREBASE EXCLUSIVA ──
       const data = await window.BrasaDB.getAll("menu_" + cat);
@@ -182,6 +187,9 @@
    * Escribe SOLO en la ruta activa (Firebase O localStorage, nunca ambas).
    */
   async function setCategoria(cat, arr) {
+    if (window.BrasaDB && window.BrasaDB.ready) {
+      await window.BrasaDB.ready;
+    }
     if (window.BrasaDB && window.BrasaDB.isFirebase()) {
       // ── RUTA FIREBASE EXCLUSIVA ──
       await window.BrasaDB.setAll("menu_" + cat, arr);

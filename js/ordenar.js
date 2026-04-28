@@ -290,6 +290,10 @@
 
   // ─── INIT — tolerante al timing de scripts al final del <body> ──
   async function init() {
+    // Esperar a que Firebase esté listo antes de cargar datos
+    if (window.BrasaDB && window.BrasaDB.ready) {
+      await window.BrasaDB.ready;
+    }
     const nombreEl = $("usuario-nombre");
     if (nombreEl) nombreEl.textContent = usuario;
     await renderTodasCategorias();

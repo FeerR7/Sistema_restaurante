@@ -1,484 +1,434 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panel Administrador — Brasa Imperial</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Montserrat:wght@300;400;600;700&amp;family=Roboto:wght@400;500&amp;display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-admin">
-    <!-- ADMIN HEADER -->
-    <header>
-      <div class="admin-header">
-        <h1>⚙ Panel de Administrador</h1>
-        <div style="display: flex; gap: 10px">
-          <button class="back-btn" onclick="cerrarSesionAdmin()">
-            🚪 Cerrar sesión
-          </button>
-          <a href="reservaciones.html" class="back-btn">← Volver</a>
-        </div>
-      </div>
-    </header>
 
-    <!-- ════════════════════════════════════════════════════════════════
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador — Brasa Imperial</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Montserrat:wght@300;400;600;700&amp;family=Roboto:wght@400;500&amp;display=swap"
+    rel="stylesheet" />
+</head>
+
+<body class="bg-admin">
+  <!-- ADMIN HEADER -->
+  <header>
+    <div class="admin-header">
+      <h1>⚙ Panel de Administrador</h1>
+      <div style="display: flex; gap: 10px">
+        <button class="back-btn" onclick="cerrarSesionAdmin()">
+          🚪 Cerrar sesión
+        </button>
+        <a href="reservaciones.html" class="back-btn">← Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════
      MAIN
      ════════════════════════════════════════════════════════════════ -->
-    <main>
-      <!-- TABS -->
-      <nav class="tabs-nav" aria-label="Pestañas administrador">
-        <button
-          class="tab-btn active"
-          data-tab="reservaciones"
-          onclick="cambiarTab('reservaciones', event)"
-        >
-          📅 Reservaciones
-        </button>
-        <button
-          class="tab-btn"
-          data-tab="menu"
-          onclick="cambiarTab('menu', event)"
-        >
-          🍽 Menú
-        </button>
-        <button
-          class="tab-btn"
-          data-tab="mesas"
-          onclick="cambiarTab('mesas', event)"
-        >
-          🪑 Mesas
-        </button>
-        <button
-          class="tab-btn"
-          data-tab="ordenes"
-          onclick="cambiarTab('ordenes', event)"
-        >
-          🧾 Órdenes
-        </button>
-      </nav>
+  <main>
+    <!-- TABS -->
+    <nav class="tabs-nav" aria-label="Pestañas administrador">
+      <button class="tab-btn active" data-tab="reservaciones" onclick="cambiarTab('reservaciones', event)">
+        📅 Reservaciones
+      </button>
+      <button class="tab-btn" data-tab="menu" onclick="cambiarTab('menu', event)">
+        🍽 Menú
+      </button>
+      <button class="tab-btn" data-tab="mesas" onclick="cambiarTab('mesas', event)">
+        🪑 Mesas
+      </button>
+      <button class="tab-btn" data-tab="ordenes" onclick="cambiarTab('ordenes', event)">
+        🧾 Órdenes
+      </button>
+    </nav>
 
-      <!-- TAB 1 — RESERVACIONES -->
-      <section class="tab-content active" id="tab-reservaciones">
-        <div class="panel-card">
-          <div class="panel-card-header">
-            <h2>Gestión de Reservaciones</h2>
-            <span
-              id="contador-res"
-              style="font-size: 13px; color: rgba(255, 255, 255, 0.4)"
-            ></span>
-          </div>
-          <div class="panel-card-body" style="padding: 0; overflow-x: auto">
-            <table class="tabla-reservas" id="tabla-reservas">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Nombre</th>
-                  <th>Teléfono</th>
-                  <th>Fecha</th>
-                  <th>Hora</th>
-                  <th>Personas</th>
-                  <th>Mesa</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-reservas"></tbody>
-            </table>
-            <div class="empty-state" id="empty-reservas" style="display: none">
-              <div style="font-size: 36px">📋</div>
-              <p>No hay reservaciones registradas aún.</p>
-            </div>
+    <!-- TAB 1 — RESERVACIONES -->
+    <section class="tab-content active" id="tab-reservaciones">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>Gestión de Reservaciones</h2>
+          <span id="contador-res" style="font-size: 13px; color: rgba(255, 255, 255, 0.4)"></span>
+        </div>
+        <div class="panel-card-body" style="padding: 0; overflow-x: auto">
+          <table class="tabla-reservas" id="tabla-reservas">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Personas</th>
+                <th>Mesa</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-reservas"></tbody>
+          </table>
+          <div class="empty-state" id="empty-reservas" style="display: none">
+            <div style="font-size: 36px">📋</div>
+            <p>No hay reservaciones registradas aún.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- TAB 2 — MENÚ -->
-      <section class="tab-content" id="tab-menu">
-        <div class="panel-card">
-          <div class="panel-card-header">
-            <h2>Gestión del Menú</h2>
-            <span
-              style="
+    <!-- TAB 2 — MENÚ -->
+    <section class="tab-content" id="tab-menu">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>Gestión del Menú</h2>
+          <span style="
                 font-size: 12px;
                 color: rgba(255, 255, 255, 0.35);
                 letter-spacing: 1px;
-              "
-            >
-              Los cambios se reflejan en index.html y Ordenar.html
-            </span>
+              ">
+            Los cambios se reflejan en index.html y Ordenar.html
+          </span>
+        </div>
+        <div class="panel-card-body">
+          <div class="admin-menu-seccion">
+            <div class="admin-menu-cat-header">
+              <h3>🥗 Entradas</h3>
+              <span id="cnt-entradas"></span>
+            </div>
+            <div class="admin-menu-grid" id="grid-entradas"></div>
           </div>
-          <div class="panel-card-body">
-            <div class="admin-menu-seccion">
-              <div class="admin-menu-cat-header">
-                <h3>🥗 Entradas</h3>
-                <span id="cnt-entradas"></span>
-              </div>
-              <div class="admin-menu-grid" id="grid-entradas"></div>
-            </div>
 
-            <div class="admin-menu-seccion">
-              <div class="admin-menu-cat-header">
-                <h3>🍖 Platos Fuertes</h3>
-                <span id="cnt-platillos"></span>
-              </div>
-              <div class="admin-menu-grid" id="grid-platillos"></div>
+          <div class="admin-menu-seccion">
+            <div class="admin-menu-cat-header">
+              <h3>🍖 Platos Fuertes</h3>
+              <span id="cnt-platillos"></span>
             </div>
+            <div class="admin-menu-grid" id="grid-platillos"></div>
+          </div>
 
-            <div class="admin-menu-seccion">
-              <div class="admin-menu-cat-header">
-                <h3>🍮 Postres</h3>
-                <span id="cnt-postres"></span>
-              </div>
-              <div class="admin-menu-grid" id="grid-postres"></div>
+          <div class="admin-menu-seccion">
+            <div class="admin-menu-cat-header">
+              <h3>🍮 Postres</h3>
+              <span id="cnt-postres"></span>
             </div>
+            <div class="admin-menu-grid" id="grid-postres"></div>
+          </div>
 
-            <div class="admin-menu-seccion">
-              <div class="admin-menu-cat-header">
-                <h3>🍹 Bebidas</h3>
-                <span id="cnt-bebidas"></span>
-              </div>
-              <div class="admin-menu-grid" id="grid-bebidas"></div>
+          <div class="admin-menu-seccion">
+            <div class="admin-menu-cat-header">
+              <h3>🍹 Bebidas</h3>
+              <span id="cnt-bebidas"></span>
             </div>
+            <div class="admin-menu-grid" id="grid-bebidas"></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- TAB 3 — MESAS -->
-      <section class="tab-content" id="tab-mesas">
-        <div class="panel-card">
-          <div class="panel-card-header">
-            <h2>Estado de Mesas — Checklist</h2>
-            <span style="font-size: 12px; color: rgba(255, 255, 255, 0.35)"
-              >Haz clic en una mesa para cambiar su estado</span
-            >
-          </div>
-          <div class="panel-card-body">
-            <div class="mesas-controles">
-              <div class="leyenda">
-                <div class="leyenda-item">
-                  <div class="leyenda-dot dot-libre"></div>
-                  Libre
-                </div>
-                <div class="leyenda-item">
-                  <div class="leyenda-dot dot-ocupada"></div>
-                  Ocupada
-                </div>
-                <div class="leyenda-item">
-                  <div class="leyenda-dot dot-reservada"></div>
-                  Reservada
-                </div>
+    <!-- TAB 3 — MESAS -->
+    <section class="tab-content" id="tab-mesas">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>Estado de Mesas — Checklist</h2>
+          <span style="font-size: 12px; color: rgba(255, 255, 255, 0.35)">Haz clic en una mesa para cambiar su
+            estado</span>
+        </div>
+        <div class="panel-card-body">
+          <div class="mesas-controles">
+            <div class="leyenda">
+              <div class="leyenda-item">
+                <div class="leyenda-dot dot-libre"></div>
+                Libre
               </div>
-              <span
-                id="resumen-mesas"
-                style="
+              <div class="leyenda-item">
+                <div class="leyenda-dot dot-ocupada"></div>
+                Ocupada
+              </div>
+              <div class="leyenda-item">
+                <div class="leyenda-dot dot-reservada"></div>
+                Reservada
+              </div>
+            </div>
+            <span id="resumen-mesas" style="
                   font-size: 13px;
                   color: rgba(255, 255, 255, 0.4);
                   margin-left: auto;
-                "
-              ></span>
-            </div>
-            <div class="mesas-grid" id="mesas-grid"></div>
+                "></span>
           </div>
+          <div class="mesas-grid" id="mesas-grid"></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- TAB 4 — ÓRDENES -->
-      <section class="tab-content" id="tab-ordenes">
-        <div class="panel-card">
-          <div class="panel-card-header">
-            <h2>Órdenes por Cliente</h2>
-            <div
-              style="
+    <!-- TAB 4 — ÓRDENES -->
+    <section class="tab-content" id="tab-ordenes">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>Órdenes por Cliente</h2>
+          <div style="
                 display: flex;
                 align-items: center;
                 gap: 12px;
                 flex-wrap: wrap;
-              "
-            >
-              <button class="btn-correo" onclick="enviarCorreo()">
-                ✉ Enviar por Correo
-              </button>
-              <span
-                id="contador-ordenes"
-                style="font-size: 13px; color: rgba(255, 255, 255, 0.4)"
-              ></span>
-            </div>
-          </div>
-
-          <div class="filtro-bar">
-            <label>Filtrar por cliente:</label>
-            <div class="filtro-select-wrap">
-              <select id="filtro-cliente" onchange="renderOrdenes()">
-                <option value="">— Todos los clientes —</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="panel-card-body" style="padding: 0; overflow-x: auto">
-            <table class="tabla-reservas" id="tabla-ordenes">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Cliente</th>
-                  <th>Teléfono</th>
-                  <th>Fecha Orden</th>
-                  <th>Reservación</th>
-                  <th>Platillo</th>
-                  <th>Categoría</th>
-                  <th>Precio</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-ordenes"></tbody>
-            </table>
-            <div class="empty-state" id="empty-ordenes" style="display: none">
-              <div style="font-size: 36px">🍽</div>
-              <p>No hay órdenes registradas aún.</p>
-            </div>
+              ">
+            <button class="btn-correo" onclick="enviarCorreo()">
+              ✉ Enviar por Correo
+            </button>
+            <button class="btn-accion btn-eliminar-res" onclick="eliminarFactura()"
+              style="border-radius:20px;padding:8px 18px;font-size:12px;letter-spacing:1px;text-transform:uppercase;">
+              🗑 Eliminar Factura
+            </button>
+            <span id="contador-ordenes" style="font-size: 13px; color: rgba(255, 255, 255, 0.4)"></span>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
 
-    <!-- ════════════════════════════════════════════════════════════════
+      <div class="filtro-bar">
+        <label>Filtrar por cliente:</label>
+        <div class="filtro-select-wrap">
+          <select id="filtro-cliente" onchange="renderOrdenes()">
+            <option value="">— Todos los clientes —</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-card-body" style="padding: 0; overflow-x: auto">
+        <table class="tabla-reservas" id="tabla-ordenes">
+          <thead>
+            <tr>
+              <th style="width:40px;">
+                <input type="checkbox" id="chk-todas-ordenes" class="chk-orden" onchange="toggleSeleccionTodas(this)"
+                  title="Seleccionar todas">
+              </th>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Fecha Orden</th>
+              <th>Reservación</th>
+              <th>Platillo</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-ordenes"></tbody>
+        </table>
+        <div class="empty-state" id="empty-ordenes" style="display: none">
+          <div style="font-size: 36px">🍽</div>
+          <p>No hay órdenes registradas aún.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════════
      MODALES
      ════════════════════════════════════════════════════════════════ -->
 
-    <!-- Modal Edición Reservación -->
-    <div class="modal-overlay" id="modal-edicion">
-      <div class="modal-box">
-        <h3>Editar Reservación</h3>
-        <input type="hidden" id="edit-id" />
+  <!-- Modal Edición Reservación -->
+  <div class="modal-overlay" id="modal-edicion">
+    <div class="modal-box">
+      <h3>Editar Reservación</h3>
+      <input type="hidden" id="edit-id" />
 
-        <div class="modal-campo">
-          <label>📅 Fecha</label>
-          <input type="date" id="edit-fecha" />
-        </div>
-        <div class="modal-campo">
-          <label>🕐 Hora</label>
-          <div class="modal-select-wrapper">
-            <select id="edit-hora">
-              <option value="">Selecciona una hora</option>
-              <option value="11:00 a.m.">11:00 a.m.</option>
-              <option value="12:00 p.m.">12:00 p.m.</option>
-              <option value="1:00 p.m.">1:00 p.m.</option>
-              <option value="2:00 p.m.">2:00 p.m.</option>
-              <option value="3:00 p.m.">3:00 p.m.</option>
-              <option value="4:00 p.m.">4:00 p.m.</option>
-              <option value="5:00 p.m.">5:00 p.m.</option>
-              <option value="6:00 p.m.">6:00 p.m.</option>
-              <option value="7:00 p.m.">7:00 p.m.</option>
-              <option value="8:00 p.m.">8:00 p.m.</option>
-              <option value="9:00 p.m.">9:00 p.m.</option>
-              <option value="10:00 p.m.">10:00 p.m.</option>
-            </select>
-            <span class="modal-select-arrow">▾</span>
-          </div>
-        </div>
-        <div class="modal-campo">
-          <label>👥 Personas</label>
-          <div class="modal-select-wrapper">
-            <select id="edit-personas">
-              <option value="">Selecciona cantidad</option>
-              <option value="1">1 persona</option>
-              <option value="2">2 personas</option>
-              <option value="3">3 personas</option>
-              <option value="4">4 personas</option>
-              <option value="5">5 personas</option>
-              <option value="6">6 personas</option>
-              <option value="7">7 personas</option>
-              <option value="8">8 personas</option>
-              <option value="9">9 personas</option>
-              <option value="10">10 personas</option>
-              <option value="11">11 personas</option>
-              <option value="12">12 personas</option>
-              <option value="13">13 personas</option>
-              <option value="14">14 personas</option>
-              <option value="15">15 personas</option>
-              <option value="16">16 personas</option>
-              <option value="17">17 personas</option>
-              <option value="18">18 personas</option>
-              <option value="19">19 personas</option>
-              <option value="20">20 personas</option>
-            </select>
-            <span class="modal-select-arrow">▾</span>
-          </div>
-        </div>
-        <div class="modal-campo">
-          <label>Estado</label>
-          <div class="modal-select-wrapper">
-            <select id="edit-estado">
-              <option value="pendiente">Pendiente</option>
-              <option value="confirmada">Confirmada</option>
-              <option value="rechazada">Rechazada</option>
-            </select>
-            <span class="modal-select-arrow">▾</span>
-          </div>
-        </div>
-        <div class="modal-btns">
-          <button class="btn-modal-cancel" onclick="cerrarModal()">
-            Cancelar
-          </button>
-          <button class="btn-modal-ok" onclick="guardarEdicion()">
-            Guardar
-          </button>
+      <div class="modal-campo">
+        <label>📅 Fecha</label>
+        <input type="date" id="edit-fecha" />
+      </div>
+      <div class="modal-campo">
+        <label>🕐 Hora</label>
+        <div class="modal-select-wrapper">
+          <select id="edit-hora">
+            <option value="">Selecciona una hora</option>
+            <option value="11:00 a.m.">11:00 a.m.</option>
+            <option value="12:00 p.m.">12:00 p.m.</option>
+            <option value="1:00 p.m.">1:00 p.m.</option>
+            <option value="2:00 p.m.">2:00 p.m.</option>
+            <option value="3:00 p.m.">3:00 p.m.</option>
+            <option value="4:00 p.m.">4:00 p.m.</option>
+            <option value="5:00 p.m.">5:00 p.m.</option>
+            <option value="6:00 p.m.">6:00 p.m.</option>
+            <option value="7:00 p.m.">7:00 p.m.</option>
+            <option value="8:00 p.m.">8:00 p.m.</option>
+            <option value="9:00 p.m.">9:00 p.m.</option>
+            <option value="10:00 p.m.">10:00 p.m.</option>
+          </select>
+          <span class="modal-select-arrow">▾</span>
         </div>
       </div>
+      <div class="modal-campo">
+        <label>👥 Personas</label>
+        <div class="modal-select-wrapper">
+          <select id="edit-personas">
+            <option value="">Selecciona cantidad</option>
+            <option value="1">1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+            <option value="5">5 personas</option>
+            <option value="6">6 personas</option>
+            <option value="7">7 personas</option>
+            <option value="8">8 personas</option>
+            <option value="9">9 personas</option>
+            <option value="10">10 personas</option>
+            <option value="11">11 personas</option>
+            <option value="12">12 personas</option>
+            <option value="13">13 personas</option>
+            <option value="14">14 personas</option>
+            <option value="15">15 personas</option>
+            <option value="16">16 personas</option>
+            <option value="17">17 personas</option>
+            <option value="18">18 personas</option>
+            <option value="19">19 personas</option>
+            <option value="20">20 personas</option>
+          </select>
+          <span class="modal-select-arrow">▾</span>
+        </div>
+      </div>
+      <div class="modal-campo">
+        <label>Estado</label>
+        <div class="modal-select-wrapper">
+          <select id="edit-estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="confirmada">Confirmada</option>
+            <option value="rechazada">Rechazada</option>
+          </select>
+          <span class="modal-select-arrow">▾</span>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-modal-cancel" onclick="cerrarModal()">
+          Cancelar
+        </button>
+        <button class="btn-modal-ok" onclick="guardarEdicion()">
+          Guardar
+        </button>
+      </div>
     </div>
+  </div>
 
-    <!-- Modal Asignar Mesa -->
-    <div class="modal-overlay" id="modal-mesa">
-      <div class="modal-box">
-        <h3>Asignar Mesa</h3>
-        <input type="hidden" id="asignar-res-id" />
-        <p
-          style="
+  <!-- Modal Asignar Mesa -->
+  <div class="modal-overlay" id="modal-mesa">
+    <div class="modal-box">
+      <h3>Asignar Mesa</h3>
+      <input type="hidden" id="asignar-res-id" />
+      <p style="
             font-size: 13px;
             color: rgba(255, 255, 255, 0.45);
             margin-bottom: 20px;
             letter-spacing: 0.5px;
-          "
-        >
-          Selecciona una mesa libre para esta reservación
+          ">
+        Selecciona una mesa libre para esta reservación
+      </p>
+      <div class="mesas-grid-mini" id="mesas-grid-mini"></div>
+      <div class="modal-btns" style="margin-top: 24px">
+        <button class="btn-modal-cancel" onclick="cerrarModalMesa()">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ════════════════════════════════════════════════════════════
+         FOOTER — pie principal con marca, horarios, contacto y nav
+         ════════════════════════════════════════════════════════════ -->
+  <footer class="footer-principal">
+    <div class="footer-grid">
+      <!-- COL 1 — MARCA -->
+      <div class="footer-col footer-col-brand">
+        <div class="footer-logo-txt">Brasa Imperial</div>
+        <p class="footer-tagline">
+          Cocina brasileña de alta experiencia.<br />
+          La tradición del fuego elevada al arte.
         </p>
-        <div class="mesas-grid-mini" id="mesas-grid-mini"></div>
-        <div class="modal-btns" style="margin-top: 24px">
-          <button class="btn-modal-cancel" onclick="cerrarModalMesa()">
-            Cancelar
-          </button>
+        <div class="footer-estrellas">
+          ⭐⭐ <span>Guía Michelin 2026</span>
         </div>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 2 — HORARIOS -->
+      <div class="footer-col">
+        <h4 class="footer-col-titulo">⏰ Horarios</h4>
+        <ul class="footer-lista">
+          <li>
+            <span class="footer-dia">Lunes - Domingo</span><span class="footer-hora">11:00 - 22:00</span>
+          </li>
+        </ul>
+        <div class="footer-nota">🎉 ¡Reservaciones de hasta 20 personas!</div>
+      </div>
+
+      <!-- COL 3 — CONTACTO -->
+      <div class="footer-col">
+        <h4 class="footer-col-titulo">📞 Contacto</h4>
+        <ul class="footer-lista footer-lista-contact">
+          <li>
+            <span class="contact-icon">📍</span>
+            <span>Av. Presidente Masaryk 123,<br />Polanco, Ciudad de México,
+              CDMX</span>
+          </li>
+          <li>
+            <span class="contact-icon">📞</span>
+            <a href="tel:+525635813390">+52 56 3581 3390</a>
+          </li>
+          <li>
+            <span class="contact-icon">✉</span>
+            <a href="mailto:contacto@brasaimperial.com">contacto@brasaimperial.com</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- COL 4 — NAVEGACIÓN -->
+      <div class="footer-col">
+        <h4 class="footer-col-titulo">🧭 Navega</h4>
+        <ul class="footer-nav-lista">
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#historia">Nuestra Historia</a></li>
+          <li><a href="index.html#menuComida">Menú</a></li>
+          <li><a href="reservaciones.html">Reservar Mesa</a></li>
+        </ul>
+        <div class="footer-divider-v"></div>
+        <a href="reservaciones.html" class="footer-cta">Reservar ahora →</a>
       </div>
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
+    <div class="footer-bottom">
+      <span>© 2026 Brasa Imperial · Todos los derechos reservados</span>
+    </div>
+  </footer>
 
-    <!-- ════════════════════════════════════════════════════════════
-         FOOTER — pie principal con marca, horarios, contacto y nav
-         ════════════════════════════════════════════════════════════ -->
-    <footer class="footer-principal">
-      <div class="footer-grid">
-        <!-- COL 1 — MARCA -->
-        <div class="footer-col footer-col-brand">
-          <div class="footer-logo-txt">Brasa Imperial</div>
-          <p class="footer-tagline">
-            Cocina brasileña de alta experiencia.<br />
-            La tradición del fuego elevada al arte.
-          </p>
-          <div class="footer-estrellas">
-            ⭐⭐ <span>Guía Michelin 2026</span>
-          </div>
-          <div class="footer-social">
-            <a href="#" class="social-link" aria-label="Instagram">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle
-                  cx="17.5"
-                  cy="6.5"
-                  r="1"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </a>
-            <a href="#" class="social-link" aria-label="Facebook">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- COL 2 — HORARIOS -->
-        <div class="footer-col">
-          <h4 class="footer-col-titulo">⏰ Horarios</h4>
-          <ul class="footer-lista">
-            <li>
-              <span class="footer-dia">Lunes - Domingo</span
-              ><span class="footer-hora">11:00 - 22:00</span>
-            </li>
-          </ul>
-          <div class="footer-nota">🎉 ¡Reservaciones de hasta 20 personas!</div>
-        </div>
-
-        <!-- COL 3 — CONTACTO -->
-        <div class="footer-col">
-          <h4 class="footer-col-titulo">📞 Contacto</h4>
-          <ul class="footer-lista footer-lista-contact">
-            <li>
-              <span class="contact-icon">📍</span>
-              <span
-                >Av. Presidente Masaryk 123,<br />Polanco, Ciudad de México,
-                CDMX</span
-              >
-            </li>
-            <li>
-              <span class="contact-icon">📞</span>
-              <a href="tel:+525635813390">+52 56 3581 3390</a>
-            </li>
-            <li>
-              <span class="contact-icon">✉</span>
-              <a href="mailto:contacto@brasaimperial.com"
-                >contacto@brasaimperial.com</a
-              >
-            </li>
-          </ul>
-        </div>
-
-        <!-- COL 4 — NAVEGACIÓN -->
-        <div class="footer-col">
-          <h4 class="footer-col-titulo">🧭 Navega</h4>
-          <ul class="footer-nav-lista">
-            <li><a href="index.html#inicio">Inicio</a></li>
-            <li><a href="index.html#historia">Nuestra Historia</a></li>
-            <li><a href="index.html#menuComida">Menú</a></li>
-            <li><a href="reservaciones.html">Reservar Mesa</a></li>
-          </ul>
-          <div class="footer-divider-v"></div>
-          <a href="reservaciones.html" class="footer-cta">Reservar ahora →</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Brasa Imperial · Todos los derechos reservados</span>
-      </div>
-    </footer>
-
-    <!-- Módulos JS -->
-    <script src="js/firebase-config.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/menu-data.js"></script>
-    <script src="js/nav.js"></script>
-    <script src="js/admin.js"></script>
-    <script>
-      window._emailjsReady = false;
-    </script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
-      onload="
+  <!-- Módulos JS -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    window._emailjsReady = false;
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="
         emailjs.init({ publicKey: 'SU4mbt8ZVDPVYFWyC' });
         window._emailjsReady = true;
-      "
-      defer
-    ></script>
-  </body>
+      " defer></script>
+</body>
+
 </html>

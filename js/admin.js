@@ -203,11 +203,10 @@
         <tr>
           <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);
                      color:rgba(255,255,255,0.8);font-size:13px;font-family:Arial,sans-serif;">
-            ${it.nombre}${
-              it.cantidad > 1
+            ${it.nombre}${it.cantidad > 1
                 ? `&nbsp;<span style="color:#d4af37;font-size:11px;">×${it.cantidad}</span>`
                 : ""
-            }
+              }
           </td>
           <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);
                      color:rgba(255,255,255,0.4);font-size:12px;font-family:Arial,sans-serif;">
@@ -474,11 +473,10 @@
         <td>${r.fecha}</td>
         <td>${r.hora}</td>
         <td>${r.personas} ${r.personas == 1 ? "persona" : "personas"}</td>
-        <td>${
-          r.mesa
+        <td>${r.mesa
             ? `<span class="badge-mesa">Mesa ${r.mesa}</span>`
             : '<span style="color:rgba(255,255,255,0.25);font-size:12px;">—</span>'
-        }</td>
+          }</td>
         <td><span class="badge badge-${r.estado}">${r.estado}</span></td>
         <td>
           <div class="acciones">
@@ -898,16 +896,19 @@
 
     let filas = "";
     lista.forEach((orden, oi) => {
+      const totalFilas = orden.items.length + 2; // items + fila total + fila spacer
       orden.items.forEach((item, ii) => {
-        filas += `<tr>
-          ${
-            ii === 0
-              ? `<td rowspan="${orden.items.length}" style="color:rgba(255,255,255,0.35);font-size:12px;vertical-align:top;padding-top:16px;">#${oi + 1}</td>
-               <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-weight:600;">${orden.usuario || "—"}</td>
-               <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;color:rgba(255,255,255,0.55);">${orden.telefono || "—"}</td>
-               <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.5);">${orden.fecha}</td>
-               <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.45);">${orden.reservaInfo || "—"}</td>`
-              : ""
+        filas += `<tr class="fila-orden" data-orden-id="${orden.id}">
+          ${ii === 0
+            ? `<td rowspan="${orden.items.length + 2}" style="vertical-align:top;padding-top:14px;text-align:center;">
+                   <input type="checkbox" class="chk-orden chk-orden-item" data-orden-id="${orden.id}" onchange="toggleSeleccionOrden(this)">
+                 </td>
+                 <td rowspan="${orden.items.length}" style="color:rgba(255,255,255,0.35);font-size:12px;vertical-align:top;padding-top:16px;">#${oi + 1}</td>
+                 <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-weight:600;">${orden.usuario || "—"}</td>
+                 <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;color:rgba(255,255,255,0.55);">${orden.telefono || "—"}</td>
+                 <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.5);">${orden.fecha}</td>
+                 <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.45);">${orden.reservaInfo || "—"}</td>`
+            : ""
           }
           <td>${item.nombre}</td>
           <td><span class="cat-badge">${item.categoria}</span></td>
@@ -915,18 +916,114 @@
         </tr>`;
       });
       filas += `
-        <tr style="background:rgba(212,175,55,0.04);">
+        <tr class="fila-orden" data-orden-id="${orden.id}" style="background:rgba(212,175,55,0.04);">
           <td colspan="8" style="text-align:right;padding:10px 16px;border-bottom:2px solid rgba(212,175,55,0.12);">
             <span class="total-label">Total orden:</span>
             <span class="total-valor">$${orden.total}</span>
           </td>
         </tr>
-        <tr><td colspan="8" style="height:6px;"></td></tr>`;
+        <tr class="fila-orden" data-orden-id="${orden.id}"><td colspan="9" style="height:6px;"></td></tr>`;
     });
 
     tbody.innerHTML = filas;
   }
   window.renderOrdenes = renderOrdenes;
+
+  // ─── SELECCIÓN DE ÓRDENES ────────────────────────────────────────
+  function toggleSeleccionOrden(chk) {
+    const id = chk.dataset.ordenId;
+    const marcado = chk.checked;
+    // Marcar/desmarcar visualmente todas las filas de esa orden
+    document.querySelectorAll(`.fila-orden[data-orden-id="${id}"]`).forEach((tr) => {
+      tr.classList.toggle("orden-seleccionada", marcado);
+    });
+    // Actualizar estado del checkbox "seleccionar todas"
+    const todos = document.querySelectorAll(".chk-orden-item");
+    const marcados = document.querySelectorAll(".chk-orden-item:checked");
+    const chkTodas = $("chk-todas-ordenes");
+    if (chkTodas) {
+      chkTodas.indeterminate = marcados.length > 0 && marcados.length < todos.length;
+      chkTodas.checked = marcados.length === todos.length && todos.length > 0;
+    }
+  }
+  window.toggleSeleccionOrden = toggleSeleccionOrden;
+
+  function toggleSeleccionTodas(chk) {
+    const marcado = chk.checked;
+    document.querySelectorAll(".chk-orden-item").forEach((c) => {
+      c.checked = marcado;
+      const id = c.dataset.ordenId;
+      document.querySelectorAll(`.fila-orden[data-orden-id="${id}"]`).forEach((tr) => {
+        tr.classList.toggle("orden-seleccionada", marcado);
+      });
+    });
+  }
+  window.toggleSeleccionTodas = toggleSeleccionTodas;
+
+  // ─── ELIMINAR FACTURA ────────────────────────────────────────────
+  async function eliminarFactura() {
+    const seleccionados = [
+      ...new Set(
+        [...document.querySelectorAll(".chk-orden-item:checked")].map(
+          (c) => c.dataset.ordenId,
+        ),
+      ),
+    ];
+
+    if (seleccionados.length === 0) {
+      toast("Selecciona al menos una factura para eliminar");
+      return;
+    }
+
+    if (
+      !confirm(
+        `¿Eliminar ${seleccionados.length} factura(s) seleccionada(s)?\nEsta acción no se puede deshacer.`,
+      )
+    )
+      return;
+
+    const todos = await window.BrasaDB.getAll("ordenes_historial");
+    const restantes = todos.filter(
+      (o) => !seleccionados.includes(String(o.id)),
+    );
+    await window.BrasaDB.setAll("ordenes_historial", restantes);
+    const chkTodas = $("chk-todas-ordenes");
+    if (chkTodas) { chkTodas.checked = false; chkTodas.indeterminate = false; }
+    await renderOrdenes();
+    toast(`${seleccionados.length} factura(s) eliminada(s) ✓`);
+  }
+  window.eliminarFactura = eliminarFactura;
+
+  // ─── ELIMINAR FACTURA (ÓRDENES DEL CLIENTE SELECCIONADO) ────────
+  async function eliminarFactura() {
+    const filtro = $("filtro-cliente")?.value || "";
+
+    if (!filtro) {
+      toast("Selecciona un cliente específico para eliminar sus órdenes");
+      return;
+    }
+
+    const todos = await window.BrasaDB.getAll("ordenes_historial");
+    const delCliente = todos.filter((o) => o.usuario === filtro);
+
+    if (delCliente.length === 0) {
+      toast("Este cliente no tiene órdenes registradas");
+      return;
+    }
+
+    if (
+      !confirm(
+        `¿Eliminar las ${delCliente.length} orden(es) de "${filtro}"?\nEsta acción no se puede deshacer.`,
+      )
+    )
+      return;
+
+    const restantes = todos.filter((o) => o.usuario !== filtro);
+    await window.BrasaDB.setAll("ordenes_historial", restantes);
+    await renderOrdenes();
+    toast(`Órdenes de "${filtro}" eliminadas ✓`);
+  }
+  window.eliminarFactura = eliminarFactura;
 
   async function enviarCorreo() {
     const filtro = $("filtro-cliente")?.value || "";
@@ -984,6 +1081,10 @@
   // INIT
   // ════════════════════════════════════════════════════════════════
   document.addEventListener("DOMContentLoaded", async () => {
+    // Esperar a que Firebase esté listo antes de cargar cualquier dato
+    if (window.BrasaDB && window.BrasaDB.ready) {
+      await window.BrasaDB.ready;
+    }
     inicializarEmailJS();
     // Click fuera de modales para cerrarlos
     $("modal-edicion").addEventListener("click", function (e) {

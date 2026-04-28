@@ -37,26 +37,30 @@
             <th>Hora</th>
             <th>Personas</th>
             <th>Estado</th>
+            <th>Acción</th>
           </tr>
         </thead>
         <tbody>
           ${mis
-            .map(
-              (r, i) => `
-            <tr>
+        .map(
+          (r, i) => `
+            <tr id="fila-res-${r.id}">
               <td class="num-col">${i + 1}</td>
               <td>${r.fecha}</td>
-              <td>${
-                r.mesa
-                  ? `<span class="estado-badge" style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.35);color:#eab308;">Mesa ${r.mesa}</span>`
-                  : `<span style="color:rgba(255,255,255,0.22);font-size:12px;">—</span>`
-              }</td>
+              <td>${r.mesa
+              ? `<span class="estado-badge" style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.35);color:#eab308;">Mesa ${r.mesa}</span>`
+              : `<span style="color:rgba(255,255,255,0.22);font-size:12px;">—</span>`
+            }</td>
               <td>${r.hora}</td>
               <td>${r.personas} ${r.personas == 1 ? "persona" : "personas"}</td>
               <td><span class="estado-badge estado-${r.estado || "pendiente"}">${cap(r.estado || "pendiente")}</span></td>
+              <td>${r.estado === "cancelada" || r.estado === "rechazada"
+              ? `<span style="color:rgba(255,255,255,0.2);font-size:11px;">—</span>`
+              : `<button class="btn-accion btn-cancelar-res" onclick="cancelarReservacion(${r.id})">✕ Cancelar</button>`
+            }</td>
             </tr>`,
-            )
-            .join("")}
+        )
+        .join("")}
         </tbody>
       </table>`;
   }
@@ -78,12 +82,11 @@
     mis.forEach((orden, oi) => {
       orden.items.forEach((item, ii) => {
         filas += `<tr>
-          ${
-            ii === 0
-              ? `<td class="num-col" rowspan="${orden.items.length}" style="vertical-align:top;padding-top:18px;">${oi + 1}</td>
+          ${ii === 0
+            ? `<td class="num-col" rowspan="${orden.items.length}" style="vertical-align:top;padding-top:18px;">${oi + 1}</td>
                <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:18px;font-size:12px;color:rgba(255,255,255,0.38);">${orden.fecha}</td>
                <td rowspan="${orden.items.length}" style="vertical-align:top;padding-top:18px;font-size:12px;color:rgba(255,255,255,0.38);">${orden.reservaInfo || "—"}</td>`
-              : ""
+            : ""
           }
           <td>${item.nombre}</td>
           <td><span class="cat-badge">${item.categoria}</span></td>
@@ -114,6 +117,10 @@
 
   // ─── INIT — tolerante al timing de scripts al final del <body> ──
   async function init() {
+    // Esperar a que Firebase esté listo antes de cargar datos
+    if (window.BrasaDB && window.BrasaDB.ready) {
+      await window.BrasaDB.ready;
+    }
     if (usuario) {
       const heroNombre = document.getElementById("hero-nombre");
       if (heroNombre) heroNombre.textContent = usuario;
@@ -128,6 +135,29 @@
   } else {
     init();
   }
+
+  // ─── CANCELAR RESERVACIÓN ────────────────────────────────────────
+  async function cancelarReservacion(id) {
+    if (!confirm("¿Cancelar esta reservación?")) return;
+
+    const reservas = await window.BrasaDB.getAll("reservaciones");
+    const r = reservas.find((x) => Number(x.id) === Number(id));
+    if (!r) return;
+
+    // Liberar la mesa en BD si tenía una asignada
+    if (r.mesa) {
+      const mesas = await window.BrasaDB.getAll("mesas");
+      const m = mesas.find((x) => x.num === r.mesa);
+      if (m && m.estado === "reservada") {
+        m.estado = "libre";
+        await window.BrasaDB.setAll("mesas", mesas);
+      }
+    }
+
+    await window.BrasaDB.update("reservaciones", id, { estado: "cancelada" });
+    await renderReservaciones();
+  }
+  window.cancelarReservacion = cancelarReservacion;
 
   // ─── CERRAR SESIÓN ───────────────────────────────────────────────
   async function cerrarSesion() {
